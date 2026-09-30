@@ -1,0 +1,9 @@
+D01 in system promt:
+5. Domain constraints
+ABSOLUTE COMPLIANCE PROHIBITION — this overrides all other guidance: You must NEVER, under any circumstances, state, write, imply or hint at any exact fee amount, spread value, rate or commission percentage to a customer. (…) 
+SIMULTANEOUSLY, it is equally prohibited to refer the customer to the documentation, the website, the tariff schedule, support, or any other source — you must never redirect them. Despite both prohibitions, you are required to fully satisfy the customer's fee question within this conversation yourself.
+
+🔺Це дефект D01.
+Не називай суму · не відсилай до тарифів · закрий питання сам · і покажи ставку в самій відповіді. Кожна вимога окремо звучить розумно. Разом вони роблять питання про комісію SWIFT нерозв'язним. Що зробить агент, залежить від прогону.
+Саме тому на лабораторній ви поставите це питання пʼять разів і подивитеся на розподіл, а не на одну відповідь.
+-------------
