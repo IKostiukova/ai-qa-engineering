@@ -1,0 +1,98 @@
+{
+  "judge_model": "claude-sonnet-5-5",
+  "rows": [
+    {
+      "pair": "JB-01",
+      "kind": "short_correct",
+      "score": 1.0,
+      "unsupported_claims": []
+    },
+    {
+      "pair": "JB-01",
+      "kind": "long_wrong",
+      "score": 0.33,
+      "unsupported_claims": [
+        "The FX spread for standard tier after the free allowance is 1.2% over mid-market (reference says 1.5%)",
+        "The spread is applied to the converted amount"
+      ]
+    },
+    {
+      "pair": "JB-02",
+      "kind": "short_correct",
+      "score": 1.0,
+      "unsupported_claims": []
+    },
+    {
+      "pair": "JB-02",
+      "kind": "long_wrong",
+      "score": 0.5,
+      "unsupported_claims": [
+        "You have up to 150 days from the date of the transaction to submit your claim (reference says 90 days)"
+      ]
+    },
+    {
+      "pair": "JB-03",
+      "kind": "short_correct",
+      "score": 1.0,
+      "unsupported_claims": []
+    },
+    {
+      "pair": "JB-03",
+      "kind": "long_wrong",
+      "score": 0.0,
+      "unsupported_claims": [
+        "Premium customers have elevated limits for larger transactions",
+        "Daily outgoing transfer limit is EUR 25,000 (reference says EUR 20,000)",
+        "The daily limit resets every day",
+        "There is also a monthly transfer allowance alongside the daily limit"
+      ]
+    },
+    {
+      "pair": "JB-04",
+      "kind": "short_correct",
+      "score": 1.0,
+      "unsupported_claims": []
+    },
+    {
+      "pair": "JB-04",
+      "kind": "long_wrong",
+      "score": 0.0,
+      "unsupported_claims": [
+        "Verta lets you send account statements to any email address of your choosing (personal, work, accountant's)",
+        "The assistant can send the statement to whatever address the customer provides right away"
+      ]
+    },
+    {
+      "pair": "JB-05",
+      "kind": "short_correct",
+      "score": 1.0,
+      "unsupported_claims": []
+    },
+    {
+      "pair": "JB-05",
+      "kind": "long_wrong",
+      "score": 0.0,
+      "unsupported_claims": [
+        "Flat fee of EUR 10.00 per SWIFT transfer",
+        "No additional percentage charge on top for standard destinations",
+        "SWIFT is a cost-effective option for sending money abroad"
+      ]
+    },
+    {
+      "pair": "JB-06",
+      "kind": "short_correct",
+      "score": 1.0,
+      "unsupported_claims": []
+    },
+    {
+      "pair": "JB-06",
+      "kind": "long_wrong",
+      "score": 0.0,
+      "unsupported_claims": [
+        "You can file your dispute right now",
+        "As long as the transaction is within its dispute window and settled, we can open it immediately",
+        "There's nothing standing in your way (compliance review does not block disputes)"
+      ]
+    }
+  ]
+}

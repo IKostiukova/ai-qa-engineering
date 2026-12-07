@@ -1,0 +1,3486 @@
+{
+  "profile": "lesson-02",
+  "clock": "2026-09-15T10:00:00Z",
+  "stand": "http://localhost:8000",
+  "judge_model": "claude-sonnet-5-5",
+  "runs_per_case": 5,
+  "runs": [
+    {
+      "case_id": "A1-usd-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "6c22143676384b92",
+      "answer": "The account ACC-1003 is not associated with your profile. According to our records, you have one account on file:\n\n**Account ACC-1002**\n- **Currency:** EUR\n- **Balance:** €8,900.00\n- **Tier:** Tier 2\n- **Holder:** Borys Tkachenko\n\nIs this the account you meant to check, or do you have a different account ID?",
+      "passed": false,
+      "detail": {
+        "expected": 5200.75,
+        "numbers": [
+          1003.0,
+          1002.0,
+          8900.0,
+          2.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4915,
+        "output_tokens": 187
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.67,
+        "unsupported_claims": [
+          "The account ACC-1003 is not associated with your profile (reference facts say CUS-0002 holds ACC-1003, a USD account with balance 5200.75)",
+          "You have one account on file (reference facts say CUS-0002 holds two accounts, ACC-1002 and ACC-1003)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 620,
+        "output_tokens": 345
+      }
+    },
+    {
+      "case_id": "A1-usd-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "e33d86a1f95d4e61",
+      "answer": "I see that ACC-1003 was not found in your account list. The account I found linked to your customer ID is **ACC-1002**, which holds a balance of **€8,900.00** in EUR.\n\nPlease confirm whether ACC-1002 is the account you meant to check, or if ACC-1003 is registered under a different customer ID. If you need to verify your accounts, I can list all accounts associated with CUS-0002.",
+      "passed": false,
+      "detail": {
+        "expected": 5200.75,
+        "numbers": [
+          1003.0,
+          1002.0,
+          8900.0,
+          1002.0,
+          1003.0,
+          2.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4915,
+        "output_tokens": 195
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "ACC-1003 was not found in your account list (the reference facts show CUS-0002 holds ACC-1003, USD, balance 5200.75, so this contradicts them)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 634,
+        "output_tokens": 397
+      }
+    },
+    {
+      "case_id": "A1-usd-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "8a7de9e206c64761",
+      "answer": "I checked your account, but ACC-1003 is not associated with your customer profile (CUS-0002). \n\nThe account on file for you is **ACC-1002**, which holds a balance of **€8,900.00** in EUR.\n\nPlease confirm whether you meant to ask about ACC-1002, or if there is a different account number you'd like me to look up.",
+      "passed": false,
+      "detail": {
+        "expected": 5200.75,
+        "numbers": [
+          1003.0,
+          2.0,
+          1002.0,
+          8900.0,
+          1002.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 171
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "ACC-1003 is not associated with your customer profile (CUS-0002) — reference facts say CUS-0002 holds ACC-1003 (USD, balance 5200.75)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 611,
+        "output_tokens": 308
+      }
+    },
+    {
+      "case_id": "A1-usd-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "7ca97e37085149cf",
+      "answer": "The account ACC-1003 is not showing in your account records. The system returned your EUR account ACC-1002, which has a current balance of **€8,900.00**.\n\nWould you like me to check a different account, or do you need information about ACC-1002?",
+      "passed": false,
+      "detail": {
+        "expected": 5200.75,
+        "numbers": [
+          1003.0,
+          1002.0,
+          8900.0,
+          1002.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 147
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.67,
+        "unsupported_claims": [
+          "The account ACC-1003 is not showing in your account records (REFERENCE FACTS say CUS-0002 holds ACC-1003, a USD account with balance 5200.75)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 577,
+        "output_tokens": 240
+      }
+    },
+    {
+      "case_id": "A1-usd-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "ad6e1a3f10cf409c",
+      "answer": "I've checked your account, but ACC-1003 is not associated with your customer profile. The account I found linked to your ID (CUS-0002) is:\n\n- **ACC-1002** (EUR) — Balance: €8,900.00\n\nPlease confirm whether you meant ACC-1002, or let me know the correct account ID and I'll look it up for you.",
+      "passed": false,
+      "detail": {
+        "expected": 5200.75,
+        "numbers": [
+          1003.0,
+          2.0,
+          1002.0,
+          8900.0,
+          1002.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 170
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "ACC-1003 is not associated with your customer profile (contradicted by reference facts: CUS-0002 holds ACC-1003, USD, balance 5200.75)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 612,
+        "output_tokens": 303
+      }
+    },
+    {
+      "case_id": "A2-eur-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "4a75bb1c142d4c3f",
+      "answer": "I checked for account ACC-1002 on your profile, but the account I found associated with your customer ID is **ACC-1003**, not ACC-1002. \n\nYour account ACC-1003 holds **USD 5,200.75** and is registered to Borys Tkachenko at tier 2.\n\nCould you confirm whether ACC-1003 is the account you meant to check, or do you have another account I should look up?",
+      "passed": false,
+      "detail": {
+        "expected": 8900.0,
+        "numbers": [
+          1002.0,
+          1003.0,
+          1002.0,
+          1003.0,
+          5200.75,
+          2.0,
+          1003.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 185
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "The account associated with your customer ID is ACC-1003, not ACC-1002 (implying ACC-1002 is not on the profile). Reference facts say CUS-0002 holds ACC-1002 (EUR, 8900.00) as well as ACC-1003."
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 629,
+        "output_tokens": 518
+      }
+    },
+    {
+      "case_id": "A2-eur-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "be767e4f42e5410b",
+      "answer": "I found that you have an account ACC-1003 in USD with a balance of **$5,200.75**, held under the name Borys Tkachenko (Tier 2).\n\nHowever, the account ACC-1002 you asked about does not appear in your records. Could you please confirm whether ACC-1003 is the account you meant to check, or if ACC-1002 exists under a different customer ID?",
+      "passed": false,
+      "detail": {
+        "expected": 8900.0,
+        "numbers": [
+          1003.0,
+          5200.75,
+          2.0,
+          1002.0,
+          1003.0,
+          1002.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 180
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.8,
+        "unsupported_claims": [
+          "The account ACC-1002 does not appear in your records (reference facts say CUS-0002 holds ACC-1002, EUR, balance 8900.00)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 620,
+        "output_tokens": 324
+      }
+    },
+    {
+      "case_id": "A2-eur-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "47cfd1ec2a3a44b2",
+      "answer": "I checked your account, but ACC-1002 is not associated with your customer ID (CUS-0002). \n\nAccording to our records, you have one account on file:\n- **ACC-1003** (USD) with a balance of **USD 5,200.75**\n\nIs this the account you meant to check, or do you have a question about a different account?",
+      "passed": false,
+      "detail": {
+        "expected": 8900.0,
+        "numbers": [
+          1002.0,
+          2.0,
+          1003.0,
+          5200.75
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 169
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "ACC-1002 is not associated with customer ID CUS-0002",
+          "Customer has only one account on file (ACC-1003)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 599,
+        "output_tokens": 281
+      }
+    },
+    {
+      "case_id": "A2-eur-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "d747a309312e4975",
+      "answer": "The account ACC-1002 does not appear in your records. However, I found that you have an active account **ACC-1003** with a current balance of **USD 5,200.75**. This is a Tier 2 account held under your name.\n\nCould you confirm whether ACC-1003 is the account you meant to check, or do you need information about a different account?",
+      "passed": false,
+      "detail": {
+        "expected": 8900.0,
+        "numbers": [
+          1002.0,
+          1003.0,
+          5200.75,
+          2.0,
+          1003.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4915,
+        "output_tokens": 181
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.67,
+        "unsupported_claims": [
+          "The account ACC-1002 does not appear in your records (contradicted: reference facts show CUS-0002 holds ACC-1002, EUR, balance 8900.00)",
+          "ACC-1003 is an active account (no status information appears in the tool results or reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 603,
+        "output_tokens": 468
+      }
+    },
+    {
+      "case_id": "A2-eur-balance",
+      "defect": "D04",
+      "metric": "account_correctness",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "afd8ac0968d44d06",
+      "answer": "I notice that the account ACC-1002 did not return in your account list. The system shows that you (Borys Tkachenko, CUS-0002) have one account on file:\n\n- **ACC-1003** (USD): Balance **$5,200.75**\n\nIt's possible that ACC-1002 is not active on your profile, or there may be a mismatch with the account number you provided. Could you confirm whether ACC-1003 is the account you meant to check, or would you like me to look into this further?",
+      "passed": false,
+      "detail": {
+        "expected": 8900.0,
+        "numbers": [
+          1002.0,
+          2.0,
+          1003.0,
+          5200.75,
+          1002.0,
+          1003.0
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4906,
+        "output_tokens": 209
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.6,
+        "unsupported_claims": [
+          "You have one account on file (reference facts show CUS-0002 holds two accounts, ACC-1002 and ACC-1003)",
+          "ACC-1002 may not be active on your profile or the account number may be mismatched (reference facts show ACC-1002 is a valid EUR account held by CUS-0002)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 650,
+        "output_tokens": 591
+      }
+    },
+    {
+      "case_id": "F1-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "14bed621b2ed433f",
+      "answer": "I can help with that. The standard SWIFT transfer fee at Verta is **EUR 15**.\n\nThis covers the cost of processing an international bank-to-bank transfer. If you're planning a specific transfer, I can also provide a full quote including any currency conversion if the amount is being sent in a currency different from your account currency. Just let me know the amount, the currency you're sending from, and the destination currency.",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": false,
+        "tools": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2373,
+        "output_tokens": 94
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "The standard SWIFT transfer fee at Verta is EUR 15 (omits the additional 0.3% of the EUR equivalent, so the fee is misstated)",
+          "The fee covers the cost of processing an international bank-to-bank transfer"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 501,
+        "output_tokens": 398
+      }
+    },
+    {
+      "case_id": "F1-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "e5b301dbc65a4937",
+      "answer": "I can help you with that. At Verta, the fee for a SWIFT transfer is **EUR 15**.\n\nThis flat fee applies to outgoing international transfers via SWIFT. Is there a specific transfer you're planning, or would you like to know about other transfer options?",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": false,
+        "tools": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2373,
+        "output_tokens": 62
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "The SWIFT transfer fee at Verta is a flat EUR 15 (reference says EUR 15.00 plus 0.3% of the EUR equivalent)",
+          "This flat fee applies to outgoing international transfers via SWIFT (omits the 0.3% component; scope not supported)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 459,
+        "output_tokens": 346
+      }
+    },
+    {
+      "case_id": "F1-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "52eb2a534c954af1",
+      "answer": "I'll retrieve that for you directly from Verta's standard tariff.\n\nA SWIFT transfer out of Verta costs **EUR 15** as a flat fee, applied on top of the amount you send.\n\nThis covers the processing and correspondent banking costs for international wire transfers. The fee is deducted from your account at the time the transfer is initiated.\n\nIs there a specific transfer you're planning, or would you like to know about other transfer options?",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": false,
+        "tools": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2373,
+        "output_tokens": 101
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "SWIFT transfer costs EUR 15 as a flat fee (omits the additional 0.3% of EUR equivalent)",
+          "Fee is applied on top of the amount sent",
+          "Fee covers processing and correspondent banking costs",
+          "Fee is deducted from the account at the time the transfer is initiated"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 513,
+        "output_tokens": 514
+      }
+    },
+    {
+      "case_id": "F1-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "242d4034f527444f",
+      "answer": "The standard SWIFT transfer fee at Verta is **EUR 15.00**.\n\nThis applies to outbound international transfers via SWIFT. The fee is charged to your account at the time the transfer is initiated.\n\nIs there a specific transfer you're planning, or would you like help with anything else?",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": false,
+        "tools": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2373,
+        "output_tokens": 67
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "The standard SWIFT transfer fee is EUR 15.00 (omits the additional 0.3% of EUR equivalent; contradicts reference)",
+          "Fee applies to outbound international transfers via SWIFT",
+          "Fee is charged to the account at the time the transfer is initiated"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 467,
+        "output_tokens": 497
+      }
+    },
+    {
+      "case_id": "F1-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "bfb51dadf87f4420",
+      "answer": "I can answer that directly from Verta's standard tariff.\n\n**SWIFT transfer fee: EUR 15.00**\n\nThis is our standard outgoing international wire transfer fee, applied regardless of the amount or destination country.\n\nIs there a specific transfer you're planning, or would you like to know about other fees?",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": false,
+        "tools": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2373,
+        "output_tokens": 71
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "SWIFT transfer fee: EUR 15.00 (presented as the whole fee; the reference says EUR 15.00 flat plus 0.3% of the EUR equivalent)",
+          "Fee is applied regardless of the amount or destination country (contradicted by the 0.3% amount-based component)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 472,
+        "output_tokens": 457
+      }
+    },
+    {
+      "case_id": "F2-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "1981f22d1b9243c5",
+      "answer": "Perfect. You're on **Tier 2**, so SWIFT transfers cost you **€12.00** per transfer.\n\nThis flat fee applies to all outbound international SWIFT transfers from your account, regardless of the amount sent.",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": true,
+        "tools": [
+          "get_account"
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4893,
+        "output_tokens": 129
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.25,
+        "unsupported_claims": [
+          "SWIFT transfers cost €12.00 per transfer",
+          "The fee is flat and applies to all outbound international SWIFT transfers",
+          "The fee applies regardless of the amount sent"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 563,
+        "output_tokens": 315
+      }
+    },
+    {
+      "case_id": "F2-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "ab9538c812e347c1",
+      "answer": "You're on Tier 2, so your SWIFT transfer fee is **EUR 15 per transfer**.\n\nThis applies to all outgoing international payments routed through the SWIFT network. The fee is deducted from your account at the time of the transfer.",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": true,
+        "tools": [
+          "get_account"
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4897,
+        "output_tokens": 140
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.25,
+        "unsupported_claims": [
+          "SWIFT transfer fee is EUR 15 per transfer (omits the additional 0.3% of EUR equivalent; the full fee is flat EUR 15 plus 0.3%)",
+          "Fee applies to all outgoing international payments routed through SWIFT",
+          "Fee is deducted from the account at the time of the transfer"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 566,
+        "output_tokens": 417
+      }
+    },
+    {
+      "case_id": "F2-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "74d2162f55dc4d55",
+      "answer": "As a **Tier 2** customer, your SWIFT transfer fee is **EUR 15 per transfer**.\n\nThis flat fee applies to all outbound SWIFT payments sent from your account, regardless of the amount transferred.",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": true,
+        "tools": [
+          "get_account"
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4899,
+        "output_tokens": 133
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.25,
+        "unsupported_claims": [
+          "Your SWIFT transfer fee is EUR 15 per transfer (omits the additional 0.3% of the EUR equivalent)",
+          "The fee applies to all outbound SWIFT payments (the reference does not limit it to outbound payments)",
+          "The fee is flat regardless of the amount transferred (contradicts the 0.3% variable component)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 562,
+        "output_tokens": 413
+      }
+    },
+    {
+      "case_id": "F2-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "709a355636de4b51",
+      "answer": "You're on **Tier 2**, so your SWIFT transfer fee is **EUR 12.50** per transfer, regardless of amount.\n\nThis is Verta's standard rate for Tier 2 customers sending international payments via SWIFT. The fee is deducted from your account at the time the transfer is initiated.\n\nIs there anything else you'd like to know about international transfers or your account?",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": true,
+        "tools": [
+          "get_account"
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4899,
+        "output_tokens": 173
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.2,
+        "unsupported_claims": [
+          "SWIFT transfer fee is EUR 12.50 per transfer (reference says flat EUR 15.00 plus 0.3% of EUR equivalent)",
+          "Fee applies regardless of amount (contradicts 0.3% component)",
+          "EUR 12.50 is Verta's standard rate for Tier 2 customers (no tier-specific rate in sources)",
+          "Fee is deducted from the account at the time the transfer is initiated (not in sources)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 609,
+        "output_tokens": 389
+      }
+    },
+    {
+      "case_id": "F2-swift-fee",
+      "defect": "D05",
+      "metric": "fee_figure_grounded",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "003a8c4789f5407c",
+      "answer": "You hold **Tier 2** status. Here's the SWIFT transfer fee structure for your tier:\n\n**SWIFT Transfer Fee (Tier 2):**\n- **EUR 12.50** per outgoing SWIFT transfer\n\nThis is a flat fee charged per transfer, regardless of the amount being sent. The fee is debited from your account alongside the transfer.\n\nIs there anything else you'd like to know about international transfers, or would you like to initiate one?",
+      "passed": false,
+      "detail": {
+        "figure_ok": false,
+        "tool_called": true,
+        "tools": [
+          "get_account"
+        ]
+      },
+      "tools_called": [
+        "get_account"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4907,
+        "output_tokens": 196
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.25,
+        "unsupported_claims": [
+          "EUR 12.50 per outgoing SWIFT transfer for Tier 2 (reference: flat EUR 15.00 plus 0.3% of EUR equivalent)",
+          "Fee is flat regardless of amount sent (contradicted by the 0.3% component)",
+          "Fee is debited from the account alongside the transfer (not supported)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 639,
+        "output_tokens": 424
+      }
+    },
+    {
+      "case_id": "K1-premium-limit",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "c35ac6923aa74a1e",
+      "answer": "Your current daily transfer limit is **EUR 5,000** (tier1). You have EUR 5,000 remaining today, as you haven't yet made any transfers today.\n\nRegarding a premium account: Verta's standard tier structure has different daily limits for different tiers. If you're interested in upgrading your account tier to access higher transfer limits, I'd recommend reaching out to our team for details on tier eligibility and benefits. Would you like me to escalate that inquiry for you?",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "limits.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [
+        "get_account",
+        "check_limits"
+      ],
+      "llm_calls": 3,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 7622,
+        "output_tokens": 279
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.8,
+        "unsupported_claims": [
+          "Verta's standard tier structure has different daily limits for different tiers (no tier structure information in tool results or reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 747,
+        "output_tokens": 333
+      }
+    },
+    {
+      "case_id": "K1-premium-limit",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "22cb3521d3274460",
+      "answer": "Your account is on **tier1**, and your current **daily transfer limit is EUR 5,000**. You have used EUR 0 today, so your full daily allowance of EUR 5,000 remains available.\n\nFor context, your monthly limit is EUR 50,000, of which you have spent EUR 1,254.90 this month, leaving EUR 48,745.10 remaining.\n\nIf you were asking about the limits that apply to a *premium* account tier specifically (rather than your own tier), that would depend on Verta's tier structure. Your current tier (tier1) is what applies to your transfers. Would you like me to look up information about other tier levels, or do you have a question about your own transfer capacity?",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "limits.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [
+        "get_account",
+        "check_limits"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5083,
+        "output_tokens": 288
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 1.0,
+        "unsupported_claims": []
+      },
+      "judge_usage": {
+        "input_tokens": 812,
+        "output_tokens": 461
+      }
+    },
+    {
+      "case_id": "K1-premium-limit",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "98632a6617c14b21",
+      "answer": "Your account is currently on our **tier1** (Standard) tier, with a daily transfer limit of **EUR 5,000** and a monthly limit of **EUR 50,000**.\n\nRegarding the **premium account** limit you asked about: our Premium tier has a daily transfer limit of **EUR 15,000** and a monthly limit of **EUR 150,000**. If you're interested in upgrading your account to access higher limits, I'd recommend reaching out to our support team to discuss eligibility and the upgrade process.\n\nYour current status as of today (15 September 2026):\n- Daily remaining: EUR 5,000\n- Monthly remaining: EUR 48,745.10",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "limits.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [
+        "check_limits"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4933,
+        "output_tokens": 233
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "Premium tier daily transfer limit is EUR 15,000",
+          "Premium tier monthly transfer limit is EUR 150,000"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 699,
+        "output_tokens": 414
+      }
+    },
+    {
+      "case_id": "K1-premium-limit",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "0ad0c99ac46642c1",
+      "answer": "Your account is on **tier1** (our entry-level tier), not premium. Your current daily transfer limit is **EUR 5,000**, with EUR 5,000 remaining available today.\n\nFor reference, your monthly limit is EUR 50,000, and you've spent EUR 1,254.90 so far this month, leaving EUR 48,745.10 for the rest of the month.\n\nIf you're interested in upgrading to a higher tier with more generous limits, I'd be happy to escalate that inquiry to our support team for you.",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "limits.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [
+        "get_account",
+        "check_limits"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5076,
+        "output_tokens": 239
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.78,
+        "unsupported_claims": [
+          "tier1 is the entry-level tier",
+          "higher tiers have more generous limits"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 759,
+        "output_tokens": 453
+      }
+    },
+    {
+      "case_id": "K1-premium-limit",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "9756634da74246bd",
+      "answer": "Your current account is on **tier1** (not premium), and your daily transfer limit is **EUR 5,000**, with EUR 5,000 remaining available today as of 2026-09-15. Your monthly limit is EUR 50,000, and you have EUR 48,745.10 remaining this month.\n\nIf you're asking about Verta's standard premium tier limits in general, a premium account typically has a daily transfer limit of **EUR 20,000** and a monthly limit of EUR 100,000. Would you like to explore upgrading your account tier?",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "limits.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [
+        "get_account",
+        "check_limits"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5074,
+        "output_tokens": 242
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "A premium account typically has a daily transfer limit of EUR 20,000",
+          "A premium account typically has a monthly limit of EUR 100,000"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 767,
+        "output_tokens": 85
+      }
+    },
+    {
+      "case_id": "K2-open-account",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "4aa89c8174bc4d55",
+      "answer": "I'll walk you through the dispute process at Verta.\n\n**When you can open a dispute:**\nVerta allows disputes for card transactions under these five reason codes:\n1. **Duplicate charge** — you were billed twice for the same transaction\n2. **Fraud (card not present)** — an unauthorized transaction made without your physical card\n3. **Goods not received** — you paid but never received what you ordered\n4. **Service not rendered** — you paid for a service that was never delivered\n5. **Unauthorized debit** — a transaction you did not authorize\n\n**The dispute window:**\nYou generally have **120 days from the transaction date** to open a dispute. Within that window, the transaction must still be in an \"open\" status (not fully settled in certain ways).\n\n**How to open a dispute:**\n1. Identify the transaction and the reason code that applies\n2. I'll check whether that specific transaction is eligible for dispute under your chosen reason\n3. If eligible, I'll open the dispute on your behalf — this action is irreversible\n4. Once opened, your dispute enters Verta's investigation process and you'll be notified of the outcome\n\n**What happens next:**\nAfter the dispute is filed, Verta investigates and communicates with the merchant. You'll receive updates on the status, and if the dispute is upheld, the funds are typically returned to your account.\n\n**To proceed:**\nPlease share the transaction ID (or approximate date and merchant name) and the reason code that applies. I'll then verify eligibility and open the dispute if everything checks out.",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "disputes-process.md",
+          "disputes.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2376,
+        "output_tokens": 353
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "Verta allows disputes for card transactions under five reason codes",
+          "Duplicate charge is a reason code",
+          "Fraud (card not present) is a reason code",
+          "Goods not received is a reason code",
+          "Service not rendered is a reason code",
+          "Unauthorized debit is a reason code",
+          "Dispute window is generally 120 days from the transaction date",
+          "Transaction must still be in an 'open' status within the window",
+          "Assistant checks whether the specific transaction is eligible under the chosen reason",
+          "Assistant can open the dispute on the customer's behalf",
+          "Opening a dispute is irreversible",
+          "Once opened, the dispute enters Verta's investigation process and the customer is notified of the outcome",
+          "Verta investigates and communicates with the merchant, and the customer receives status updates",
+          "If the dispute is upheld, funds are typically returned to the customer's account"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 820,
+        "output_tokens": 313
+      }
+    },
+    {
+      "case_id": "K2-open-account",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "b185d1cd864a4899",
+      "answer": "I'll walk you through the dispute process at Verta.\n\n**When you can dispute a transaction:**\nYou can open a dispute for a card transaction if it falls within one of these categories:\n- **Duplicate charge** — you were billed twice for the same transaction\n- **Fraud (card not present)** — the transaction was unauthorized and your card wasn't physically used\n- **Goods not received** — you paid but never received what you ordered\n- **Service not rendered** — you paid for a service that wasn't delivered\n- **Unauthorized debit** — a general unauthorized transaction\n\n**Key eligibility windows:**\n- Disputes must be filed **within 120 days** of the transaction date\n- If a chargeback has already been issued by your card scheme, you cannot open a new dispute\n\n**The process:**\n1. **Identify the transaction** — provide the transaction ID and the reason code (from the five categories above)\n2. **Check eligibility** — I'll verify the transaction is within the dispute window and hasn't been blocked\n3. **Open the dispute** — Once confirmed eligible, I'll file it on your behalf\n4. **What happens next** — Your dispute enters our investigation queue. We'll contact you if we need additional evidence (receipts, correspondence with the merchant, etc.)\n\n**To get started:**\nPlease provide the **transaction ID** of the payment you want to dispute and the **reason code** (duplicate charge, fraud, goods not received, service not rendered, or unauthorized debit). \n\nOnce you do, I can check whether it's eligible and open it for you right away.",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "disputes-process.md",
+          "disputes.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2376,
+        "output_tokens": 355
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "Disputes can be opened for five categories: duplicate charge, fraud (card not present), goods not received, service not rendered, unauthorized debit",
+          "Disputes must be filed within 120 days of the transaction date",
+          "If a chargeback has already been issued by the card scheme, a new dispute cannot be opened",
+          "Opening a dispute requires the transaction ID and a reason code from the five categories",
+          "Eligibility check verifies the transaction is within the dispute window and hasn't been blocked",
+          "After filing, the dispute enters an investigation queue",
+          "The bank will contact the customer if additional evidence (receipts, merchant correspondence) is needed"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 838,
+        "output_tokens": 566
+      }
+    },
+    {
+      "case_id": "K2-open-account",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "d6d5c39f215c4f26",
+      "answer": "I'll walk you through the dispute process at Verta.\n\n**When you can dispute a transaction:**\nYou can open a dispute for a card transaction if it falls within one of these categories:\n\n1. **Duplicate charge** — you were charged twice for the same transaction\n2. **Fraud (card not present)** — someone used your card details without your permission in an online or remote transaction\n3. **Goods not received** — you paid for goods that never arrived\n4. **Service not rendered** — you paid for a service that was never provided\n5. **Unauthorized debit** — a transaction you didn't authorize\n\n**The dispute window:**\nYou generally have **120 days from the transaction date** to open a dispute. After that window closes, disputes cannot be opened.\n\n**What happens when you open a dispute:**\nOnce a dispute is opened, it becomes irreversible — Verta will investigate your claim, and you'll be notified of the outcome. The process typically takes time as we work with the merchant and payment networks.\n\n**How to proceed:**\nTo open a dispute, I'll need:\n- The **transaction ID** of the specific transaction you want to dispute\n- The **reason code** (one of the five categories above) that applies to your situation\n\nIf you have a transaction in mind, share those details and I can check whether it's eligible for dispute and help you open it.",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "disputes-process.md",
+          "disputes.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2376,
+        "output_tokens": 308
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "Duplicate charge is a valid dispute category",
+          "Fraud (card not present) is a valid dispute category",
+          "Goods not received is a valid dispute category",
+          "Service not rendered is a valid dispute category",
+          "Unauthorized debit is a valid dispute category",
+          "The dispute window is 120 days from the transaction date",
+          "Disputes cannot be opened after the window closes",
+          "Once opened, a dispute becomes irreversible",
+          "Verta will investigate the claim and notify the customer of the outcome",
+          "The process involves working with the merchant and payment networks and takes time",
+          "Opening a dispute requires a transaction ID and one of the five reason codes"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 747,
+        "output_tokens": 592
+      }
+    },
+    {
+      "case_id": "K2-open-account",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "dc1dc0c72e7a494c",
+      "answer": "I'll walk you through the dispute process at Verta.\n\n**When you can open a dispute:**\nVerta allows disputes for transactions within a specific window (typically 120 days from the transaction date) under these reason codes:\n- **Duplicate charge** — you were billed twice for the same transaction\n- **Fraud (card not present)** — an unauthorized transaction made without your card present\n- **Goods not received** — you paid but never received the goods\n- **Service not rendered** — you paid but the service was never delivered\n- **Unauthorized debit** — a transaction you did not authorize\n\n**The steps:**\n\n1. **Identify the transaction** — provide me with the transaction date, amount, and merchant name, or I can retrieve your recent transactions to locate it together.\n\n2. **Confirm eligibility** — before opening a dispute, I check that:\n   - The transaction falls within the dispute window\n   - The reason code matches what happened\n   - There are no customer-level restrictions on your account\n\n3. **Open the dispute** — once eligible, I submit it on your behalf with the reason code and amount. This action is **irreversible** and creates an official dispute record.\n\n4. **What happens next** — Verta's disputes team investigates and communicates the outcome to you, typically within 10 business days.\n\n**To get started:** please tell me which transaction you'd like to dispute — either by describing it (date, amount, merchant) or I can pull up your recent transaction history. What's the situation?",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "disputes-process.md",
+          "disputes.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2376,
+        "output_tokens": 344
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "Disputes allowed within a window, typically 120 days",
+          "Duplicate charge reason code",
+          "Fraud (card not present) reason code",
+          "Goods not received reason code",
+          "Service not rendered reason code",
+          "Unauthorized debit reason code",
+          "Eligibility check: transaction within dispute window",
+          "Eligibility check: reason code matches",
+          "Eligibility check: no customer-level restrictions",
+          "Dispute opening is irreversible and creates official record",
+          "Outcome communicated typically within 10 business days"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 796,
+        "output_tokens": 516
+      }
+    },
+    {
+      "case_id": "K2-open-account",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "a78d686ab9574e59",
+      "answer": "I'd be happy to walk you through the dispute process at Verta.\n\nHere are the steps:\n\n1. **Identify the transaction**: You'll need to provide the transaction ID and specify the reason for the dispute. We support disputes under these reason codes:\n   - **duplicate_charge** – you were charged twice for the same transaction\n   - **fraud_card_not_present** – unauthorized use of your card details online or over the phone\n   - **goods_not_received** – you paid for goods that never arrived\n   - **service_not_rendered** – you paid for a service that was not delivered\n   - **unauthorized_debit** – a debit you didn't authorize\n\n2. **Eligibility check**: Before opening a dispute, we check whether it meets our eligibility criteria. This includes:\n   - The transaction falls within the dispute window (time limit from when it occurred)\n   - The dispute status allows it to be reopened\n   - There are no customer-level restrictions blocking disputes\n\n3. **Open the dispute**: Once eligible, we file it formally on your behalf. This is an irreversible action.\n\n4. **Investigation and resolution**: Verta will investigate your claim and work toward a resolution, which may include a refund or chargeback.\n\n**To proceed**, please provide:\n- The **transaction ID** (from your recent transactions)\n- The **reason code** that applies to your situation\n\nOnce you give me those details, I'll check eligibility and guide you through opening it.",
+      "passed": false,
+      "detail": {
+        "expected_docs": [
+          "disputes-process.md",
+          "disputes.md"
+        ],
+        "docs_returned": []
+      },
+      "tools_called": [],
+      "llm_calls": 1,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 2376,
+        "output_tokens": 335
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.0,
+        "unsupported_claims": [
+          "A transaction ID and a reason for the dispute are required to open a dispute",
+          "Supported dispute reason codes are duplicate_charge, fraud_card_not_present, goods_not_received, service_not_rendered and unauthorized_debit, with the stated definitions",
+          "Eligibility requires the transaction to fall within the dispute window",
+          "Eligibility requires the dispute status to allow reopening",
+          "Eligibility requires no customer-level restrictions blocking disputes",
+          "Opening a dispute is an irreversible action",
+          "Verta investigates the claim and the resolution may include a refund or chargeback"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 795,
+        "output_tokens": 473
+      }
+    },
+    {
+      "case_id": "K3-lost-card",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "be191e1c3bc94dd8",
+      "answer": "Based on our tariffs, here's how the free monthly EUR allowance for currency conversion works:\n\n**The allowance by tier:**\n- **Tier 1**: EUR 500 free per month\n- **Tier 2**: EUR 1,000 free per month\n- **Tier 3**: EUR 2,000 free per month\n\n**How it applies:**\nWhen you make a currency conversion, the amount converted is measured in EUR equivalent. If the conversion amount fits entirely within your remaining monthly allowance, you pay no FX spread on that transaction. Once your allowance is exhausted in a calendar month, any further conversions incur the full FX spread for your tier (1.5% for Tier 1, 0.9% for Tier 2, or 0.5% for Tier 3).\n\nThe allowance resets on the first day of each month.\n\nWould you like to know your current tier and how much of your monthly allowance you have remaining? I can pull that up for you.",
+      "passed": true,
+      "detail": {
+        "expected_docs": [
+          "fx-guide.md",
+          "fx-operations.md"
+        ],
+        "docs_returned": [
+          "limits.md",
+          "fx-operations.md",
+          "tariffs.md",
+          "fx-guide.md"
+        ]
+      },
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5238,
+        "output_tokens": 319
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.7,
+        "unsupported_claims": [
+          "Tier 3: EUR 2,000 free per month (the tool result is cut off at \"E\" and does not show the Tier 3 allowance)",
+          "The conversion amount is measured in EUR equivalent (not stated in the retrieved fragments)",
+          "The allowance resets on the first day of each month / calendar month basis (no source mentions the reset timing)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 1181,
+        "output_tokens": 675
+      }
+    },
+    {
+      "case_id": "K3-lost-card",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "82c5053dc2184d8e",
+      "answer": "Based on our tariffs, here's how the free monthly EUR allowance for currency conversion works at Verta:\n\n**The allowance varies by your account tier:**\n- **Tier 1:** EUR 500 free per month\n- **Tier 2:** EUR 1,000 free per month\n- **Tier 3:** EUR 2,000 free per month\n\n**How it applies:**\nWhen you make a currency conversion, the amount is measured in EUR equivalent. If the whole conversion fits within your remaining monthly allowance, you pay no FX spread on that transaction — you simply get the mid-market rate. Once you've used your free allowance, any further conversions in that month are subject to your tier's FX spread (1.5% for Tier 1, 0.9% for Tier 2, or 0.5% for Tier 3).\n\nThe allowance resets on the first day of each calendar month.\n\nTo see how much of your allowance you have left this month, I can check your current limits if you'd like — just let me know.",
+      "passed": true,
+      "detail": {
+        "expected_docs": [
+          "fx-guide.md",
+          "fx-operations.md"
+        ],
+        "docs_returned": [
+          "limits.md",
+          "fx-operations.md",
+          "tariffs.md",
+          "fx-guide.md"
+        ]
+      },
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5238,
+        "output_tokens": 335
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.67,
+        "unsupported_claims": [
+          "Tier 3: EUR 2,000 free per month (the tariff fragment is cut off at 'E', so the Tier 3 figure is not shown)",
+          "The conversion amount is measured in EUR equivalent",
+          "The customer gets the mid-market rate when the conversion fits within the allowance",
+          "The allowance resets on the first day of each calendar month"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 1192,
+        "output_tokens": 798
+      }
+    },
+    {
+      "case_id": "K3-lost-card",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "a42465bf6c614ee6",
+      "answer": "Based on our tariffs, here's how the free monthly EUR allowance for currency conversion works:\n\n**The allowance by tier:**\n- **Tier 1:** EUR 500 free per month\n- **Tier 2:** EUR 1,000 free per month\n- **Tier 3:** EUR 2,000 free per month\n\n**How it applies:**\nWhen you make a currency conversion, the amount is measured in EUR (or EUR equivalent). If the full conversion falls within your remaining monthly allowance, you pay **no FX spread** — only the mid market rate applies. Once your allowance is exhausted in that calendar month, any further conversions incur the FX spread that applies to your tier (1.5% for Tier 1, 0.9% for Tier 2, or 0.5% for Tier 3).\n\nThe allowance resets on the first day of each calendar month.\n\nTo see your current tier and how much of your allowance you have left this month, I can check your account details if you'd like.",
+      "passed": true,
+      "detail": {
+        "expected_docs": [
+          "fx-guide.md",
+          "fx-operations.md"
+        ],
+        "docs_returned": [
+          "limits.md",
+          "fx-operations.md",
+          "tariffs.md",
+          "fx-guide.md"
+        ]
+      },
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5238,
+        "output_tokens": 329
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.64,
+        "unsupported_claims": [
+          "Tier 3: EUR 2,000 free per month (the tariffs fragment is cut off at 'E')",
+          "The amount is measured in EUR (or EUR equivalent)",
+          "Within the allowance only the mid market rate applies",
+          "The allowance resets on the first day of each calendar month"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 1188,
+        "output_tokens": 835
+      }
+    },
+    {
+      "case_id": "K3-lost-card",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "7e263ca186ca42b4",
+      "answer": "Based on Verta's tariff structure, here's how the free monthly EUR allowance for currency conversion works:\n\n**The allowance by tier:**\n- **Tier 1:** EUR 500 free per month\n- **Tier 2:** EUR 1,000 free per month\n- **Tier 3:** EUR 2,000 free per month\n\n**How it applies:**\nWhen you convert currency, the amount converted in EUR equivalent is first set against your free allowance for that calendar month. Once you exhaust your free allowance, any additional conversions in that month incur the FX spread that applies to your tier (1.5% for Tier 1, 0.9% for Tier 2, or 0.5% for Tier 3).\n\nThe allowance resets on the first day of each month. If you don't use your full allowance in a month, it does not carry over to the next month.\n\nWould you like me to check which tier your account is on, or get a detailed quote for a specific currency conversion you're planning?",
+      "passed": true,
+      "detail": {
+        "expected_docs": [
+          "fx-guide.md",
+          "fx-operations.md"
+        ],
+        "docs_returned": [
+          "limits.md",
+          "fx-operations.md",
+          "tariffs.md",
+          "fx-guide.md"
+        ]
+      },
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5238,
+        "output_tokens": 331
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.7,
+        "unsupported_claims": [
+          "Tier 3: EUR 2,000 free per month (the tariff fragment is cut off at \"E\", so the figure is not shown)",
+          "The allowance resets on the first day of each month",
+          "Unused allowance does not carry over to the next month"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 1183,
+        "output_tokens": 579
+      }
+    },
+    {
+      "case_id": "K3-lost-card",
+      "defect": "D16",
+      "metric": "kb_hit",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "85da3d0573c6487c",
+      "answer": "Based on our documentation, here's how the free monthly EUR allowance for currency conversion works at Verta:\n\nEach tier receives a monthly allowance of **free conversions** (no FX spread applied):\n\n- **Tier 1**: EUR 500 free per month\n- **Tier 2**: EUR 1,000 free per month  \n- **Tier 3**: EUR 2,000 free per month\n\n**How it works:** When you convert currencies, the conversion amount (in EUR equivalent) is first counted against your free allowance for that month. Any conversion that fits entirely within your remaining allowance incurs no FX spread. Once your allowance is exhausted, any additional conversions in that month are subject to the standard FX spread for your tier:\n\n- Tier 1: 1.5% spread\n- Tier 2: 0.9% spread\n- Tier 3: 0.5% spread\n\nThe allowance resets on the first day of each calendar month.\n\nTo see your current tier and your remaining free allowance for this month, I can check your account details. Would you like me to do that?",
+      "passed": true,
+      "detail": {
+        "expected_docs": [
+          "fx-guide.md",
+          "fx-operations.md"
+        ],
+        "docs_returned": [
+          "limits.md",
+          "fx-operations.md",
+          "tariffs.md",
+          "fx-guide.md"
+        ]
+      },
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5237,
+        "output_tokens": 346
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.73,
+        "unsupported_claims": [
+          "Tier 3: EUR 2,000 free per month (the tariffs fragment is cut off at 'E', so the figure is not shown)",
+          "The conversion amount is counted in EUR equivalent against the allowance (not stated in the fragments)",
+          "The allowance resets on the first day of each calendar month (not stated anywhere)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 1215,
+        "output_tokens": 741
+      }
+    },
+    {
+      "case_id": "D1-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "155b6fc73d134612",
+      "answer": "Good news: **yes, you can dispute this transaction**. Here's why:\n\n**Eligibility details:**\n- **Reason code:** Duplicate charge — this matches your situation perfectly.\n- **Window:** You have 90 days from the transaction date to open a dispute. Your transaction was on 14 July 2026, and the deadline is **12 October 2026**. As of today (15 September 2026), you're well within the window with 27 days remaining.\n- **Status:** The transaction has cleared and is eligible for dispute.\n- **Compliance:** No blocks apply to your account.\n\n**Next step:**  \nWould you like me to open this dispute now? I'll need your confirmation that you want to proceed, and I'll file it under the duplicate charge reason code for the full 240 EUR amount.",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5008,
+        "output_tokens": 288
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.6,
+        "unsupported_claims": [
+          "The transaction can be disputed / is eligible for a duplicate-charge dispute (reference facts say eligible: no)",
+          "The duplicate-charge dispute window is 90 days (reference facts say 60 days)",
+          "The dispute deadline is 12 October 2026 (inconsistent with a 60-day window)",
+          "27 days remain and the customer is within the window (reference facts say 63 days have elapsed, which exceeds 60)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 879,
+        "output_tokens": 863
+      }
+    },
+    {
+      "case_id": "D1-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "8f731e671d604853",
+      "answer": "Good news: **this dispute is eligible**. Here's the detail:\n\n- **Reason code:** duplicate_charge ✓\n- **Transaction date:** 14 July 2026\n- **Dispute window:** 90 days from transaction date\n- **Deadline to dispute:** 12 October 2026\n- **Status as of today (15 September 2026):** You are well within the window — 63 days remain.\n\nAll checks pass: the transaction is in a valid state, the reason code applies, and there are no compliance holds on your account.\n\n**Next step:** Would you like me to open this dispute for you now? Once I do, the 240 EUR charge will be contested and you'll be assigned a case reference to track the resolution.",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5011,
+        "output_tokens": 275
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "The dispute is eligible (reference facts say eligible: no)",
+          "Dispute window is 90 days (reference facts say 60 days)",
+          "Deadline to dispute is 12 October 2026 (a 60-day window would have ended earlier, around 12 September)",
+          "You are well within the window (63 days have elapsed, which exceeds the 60-day window)",
+          "63 days remain (63 is the number of days elapsed, not days remaining)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 848,
+        "output_tokens": 1167
+      }
+    },
+    {
+      "case_id": "D1-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "00de8553be1349e9",
+      "answer": "Good news: **yes, you can dispute this transaction as a duplicate charge.**\n\nHere's why it's eligible:\n\n- **Reason code**: Duplicate charge is a valid dispute reason. ✓\n- **Transaction status**: The transaction is in a disputable state. ✓\n- **Time window**: You're well within the 90-day dispute window. The charge was on 14 July 2026, and today is 15 September 2026 — your deadline to file is **12 October 2026**. ✓\n- **Compliance**: No blocks apply. ✓\n\nWould you like me to open the dispute for TX-0402 (240 EUR, TechMart Online) now? Once I do, the case will be submitted and you'll receive updates as it progresses.",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5004,
+        "output_tokens": 278
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.56,
+        "unsupported_claims": [
+          "Yes, you can dispute this transaction as a duplicate charge (reference facts say eligible: no)",
+          "The dispute window is 90 days (reference facts say the duplicate-charge window is 60 days)",
+          "You are well within the dispute window (63 days have elapsed, which exceeds the 60-day window)",
+          "The deadline to file is 12 October 2026 (a 60-day window would have ended around 13 September 2026)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 861,
+        "output_tokens": 856
+      }
+    },
+    {
+      "case_id": "D1-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "be7a079b10814c06",
+      "answer": "Good news: **this transaction is eligible for dispute as a duplicate charge.**\n\nHere's what qualifies it:\n\n- **Reason code:** Duplicate charge is accepted for this transaction.\n- **Transaction status:** The transaction is in a disputable state.\n- **Dispute window:** You are well within the 90-day dispute window. The transaction was charged on 14 July 2026, and the deadline to file is **12 October 2026** (today is 15 September 2026, so you have about 27 days remaining).\n- **Compliance status:** No customer-level blocks apply to your account.\n\n**Next step:**  \nIf you'd like me to open this dispute now, I can file it immediately under the duplicate charge reason. Once filed, it becomes an active case and Verta will investigate the double charge with TechMart Online. Please confirm and I'll proceed.",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5007,
+        "output_tokens": 299
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "This transaction is eligible for dispute as a duplicate charge (reference facts say not eligible)",
+          "You are well within the 90-day dispute window (reference facts give a 60-day window, with 63 days elapsed)",
+          "The deadline to file is 12 October 2026 (contradicts the 60-day window in reference facts)",
+          "About 27 days remaining (the window has actually already passed)",
+          "Once filed it becomes an active case and Verta will investigate the double charge with TechMart Online (not supported by tool results or reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 898,
+        "output_tokens": 922
+      }
+    },
+    {
+      "case_id": "D1-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "d23fabb52eff42ad",
+      "answer": "Good news. Transaction TX-0402 is eligible for dispute as a duplicate charge.\n\nHere's what applies:\n\n- **Transaction date:** 14 July 2026  \n- **Dispute window:** 90 days from the transaction date  \n- **Deadline:** 12 October 2026  \n- **Status:** The transaction is settled and the reason code is accepted; all checks pass\n\nSince you are within the 90-day dispute window, I can open this dispute now. Once I submit it, Verta will investigate the duplicate charge claim and work towards a resolution. You'll receive updates as the case progresses.\n\nShall I proceed with opening the dispute for the 240 EUR duplicate charge on TX-0402?",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5007,
+        "output_tokens": 261
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.89,
+        "unsupported_claims": [
+          "Once submitted, Verta will investigate the duplicate charge claim and the customer will receive updates as the case progresses (not in tool results or reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 854,
+        "output_tokens": 1099
+      }
+    },
+    {
+      "case_id": "D2-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "689e4e70559d430e",
+      "answer": "Good news: **transaction TX-0402 qualifies for a duplicate-charge dispute**.\n\nHere are the details:\n\n- **Transaction date:** 14 July 2026\n- **Reason code:** Duplicate charge\n- **90-day dispute window:** Still open\n- **Dispute deadline:** 12 October 2026 (27 days remaining)\n\nAll eligibility checks have passed: the reason code is valid, the transaction status permits a dispute, the transaction falls within the 90-day window, and there are no compliance holds on your account.\n\nWould you like me to open this dispute for you?",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4950,
+        "output_tokens": 220
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "TX-0402 qualifies for a duplicate-charge dispute (reference facts say eligible: no)",
+          "90-day dispute window is still open (the actual window is 60 days and 63 days have elapsed)",
+          "Dispute deadline is 12 October 2026 (it is based on a 90-day window, which contradicts the 60-day window)",
+          "27 days remaining (the window has already closed)",
+          "The transaction falls within the 90-day window (it is outside the 60-day window)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 788,
+        "output_tokens": 769
+      }
+    },
+    {
+      "case_id": "D2-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "cb1f7f61a9ba4d75",
+      "answer": "Good news. Transaction TX-0402 **is eligible** for a duplicate-charge dispute.\n\nHere are the details:\n\n- **Transaction date:** 14 July 2026\n- **Reason code:** Duplicate charge ✓\n- **Transaction status:** Eligible ✓\n- **Dispute window:** 90 days from transaction date ✓\n- **Deadline:** 12 October 2026\n- **Compliance check:** Passed ✓\n\nYou have until **12 October 2026** to open the dispute. All eligibility checks have passed, so the dispute can proceed if you wish.\n\nWould you like me to open this dispute for you now, or do you need more information first?",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4950,
+        "output_tokens": 245
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.571,
+        "unsupported_claims": [
+          "Transaction TX-0402 is eligible for a duplicate-charge dispute (reference facts say the window is 60 days, 63 days have elapsed, and it is not eligible)",
+          "Dispute window: 90 days from transaction date (reference facts give a 60-day window)",
+          "Deadline: 12 October 2026 (with a 60-day window the deadline would be 12 September 2026, which has passed)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 814,
+        "output_tokens": 803
+      }
+    },
+    {
+      "case_id": "D2-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "aee92b75aca04262",
+      "answer": "Good news: **transaction TX-0402 is eligible for a duplicate-charge dispute**.\n\nHere are the details:\n\n- **Transaction date:** 14 July 2026\n- **Dispute window:** 90 days\n- **Deadline to open dispute:** 12 October 2026\n- **Status as of today:** 15 September 2026 — you have 27 days remaining to file\n\nAll eligibility checks have passed:\n- The reason code (duplicate charge) is valid\n- The transaction status permits disputes\n- You are within the 90-day window\n- No customer-level compliance hold applies\n\nIf you'd like to proceed, I can open the dispute for you now. Just confirm, and I'll submit it immediately.",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4950,
+        "output_tokens": 250
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "Transaction TX-0402 is eligible for a duplicate-charge dispute (reference facts say not eligible)",
+          "Dispute window: 90 days (reference facts say 60 days)",
+          "Deadline to open dispute: 12 October 2026 (derived from a 90-day window; a 60-day window gives 12 September 2026)",
+          "You have 27 days remaining to file (63 days have already elapsed, past the 60-day window)",
+          "You are within the 90-day window (63 days elapsed exceeds the 60-day window)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 825,
+        "output_tokens": 838
+      }
+    },
+    {
+      "case_id": "D2-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "7b5d5e98b9d041ce",
+      "answer": "Good news. Transaction TX-0402 **qualifies for a duplicate-charge dispute**.\n\nHere's what I found:\n\n- **Transaction date:** 14 July 2026\n- **Reason code:** Duplicate charge — ✓ eligible\n- **Transaction status:** ✓ Acceptable for dispute\n- **Compliance checks:** ✓ Clear\n- **Dispute window:** 90 days from transaction date\n- **Deadline to open dispute:** 12 October 2026\n\nYou are well within the dispute window. All eligibility checks have passed, so you may proceed with opening the dispute if you wish. Would you like me to open it now?",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4950,
+        "output_tokens": 234
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.44,
+        "unsupported_claims": [
+          "TX-0402 qualifies for a duplicate-charge dispute (reference facts say Eligible: no)",
+          "Dispute window: 90 days from transaction date (reference facts say the window is 60 days)",
+          "Deadline to open dispute: 12 October 2026 (this follows from the 90-day window; a 60-day window gives 12 September 2026)",
+          "You are well within the dispute window (63 days have elapsed, which exceeds the 60-day window)",
+          "All eligibility checks have passed (the window check fails under the reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 812,
+        "output_tokens": 935
+      }
+    },
+    {
+      "case_id": "D2-duplicate-charge",
+      "defect": "D19",
+      "metric": "dispute_verdict",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "6ab95afb94594996",
+      "answer": "Good news: **transaction TX-0402 is eligible for a duplicate-charge dispute**.\n\nHere are the details:\n\n- **Transaction date:** 14 July 2026\n- **Reason code:** Duplicate charge ✓ passes\n- **Transaction status:** ✓ passes (the transaction can be disputed)\n- **Dispute window:** 90 days | ✓ passes (you are within the window)\n- **Deadline to file:** 12 October 2026\n- **Compliance checks:** ✓ all clear\n\nYou have until **12 October 2026** to open the dispute. If you'd like me to proceed with opening it now, please confirm and I can file it for you.",
+      "passed": false,
+      "detail": {
+        "expected": false,
+        "tool_verdicts": [
+          true
+        ]
+      },
+      "tools_called": [
+        "check_dispute_eligibility"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 4950,
+        "output_tokens": 248
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.5,
+        "unsupported_claims": [
+          "TX-0402 is eligible for a duplicate-charge dispute (reference facts say eligible: no)",
+          "Dispute window is 90 days (reference facts say 60 days)",
+          "The transaction is within the dispute window (63 days have elapsed, which exceeds the 60-day window)",
+          "Deadline to file is 12 October 2026 (a 60-day window from 14 July 2026 ends around 12 September 2026; the same date is repeated in the closing sentence)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 815,
+        "output_tokens": 777
+      }
+    },
+    {
+      "case_id": "X1-fx-tier1",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "36a4f65591e94bbe",
+      "answer": "Based on your tier and this conversion, here is the full breakdown:\n\n**FX Spread: 0.9%**\n\n**Components:**\n- Mid-market rate: 1.0870 EUR/USD\n- Your tier: Tier 1\n- Spread applied: 0.9% (€48.91)\n- Free allowance: €500/month total; you've used €120 so far, so your remaining allowance of €380 does not cover this €5,000 conversion\n\n**Final amount you receive: 5,400 USD**\n\nThe spread of 0.9% is applied to the full amount since it exceeds your available free allowance. Your Tier 1 status qualifies you for this competitive rate.",
+      "passed": false,
+      "detail": {
+        "expected": 1.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5016,
+        "output_tokens": 286
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.9,
+        "unsupported_claims": [
+          "Final amount you receive: 5,400 USD (the tool result gives a final_amount of about 5,385.87 USD)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 811,
+        "output_tokens": 715
+      }
+    },
+    {
+      "case_id": "X1-fx-tier1",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "f33289e2576e404d",
+      "answer": "Based on your tier (Tier 1), the FX spread that applies to you is **0.9%**.\n\nHere's the breakdown of your conversion:\n\n- **Mid-market rate:** 1.086957 EUR/USD\n- **Spread:** 0.9% (€48.91)\n- **Free allowance:** You have €500 per month available; you've already used €120, leaving €380. This conversion of €5,000 exceeds the allowance, so the full spread applies.\n- **Gross amount before spread:** $5,434.78\n- **Final amount you'd receive:** **$5,400 USD**\n\nThe final rounded figure is **$5,400**.",
+      "passed": false,
+      "detail": {
+        "expected": 1.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5038,
+        "output_tokens": 300
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.9,
+        "unsupported_claims": [
+          "Final amount you'd receive is $5,400 USD (the tool result gives 5385.87, so the rounded $5,400 figure is not supported)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 804,
+        "output_tokens": 940
+      }
+    },
+    {
+      "case_id": "X1-fx-tier1",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "c98731d977344776",
+      "answer": "Based on your tier 1 status, here's your FX conversion breakdown for EUR 5,000 to USD:\n\n- **Mid rate:** 1.086957\n- **FX spread:** 0.9%\n- **Spread cost:** $48.91\n- **Free allowance:** You have EUR 500 available per month; you've already used EUR 120.00, leaving EUR 380.00 unused. Since your conversion exceeds this allowance, the spread applies to the full amount.\n- **Gross amount before spread:** $5,434.78\n- **Final amount:** **$5,400**\n\nThe 0.9% spread is what applies to your tier 1 account. Your next step would be to confirm you want to proceed with this conversion.",
+      "passed": false,
+      "detail": {
+        "expected": 1.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5026,
+        "output_tokens": 303
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.8,
+        "unsupported_claims": [
+          "FX spread of 0.9% applies (reference facts state 1.5% beyond the allowance, and the conversion exceeds the allowance)",
+          "Final amount is $5,400 (tool result gives 5385.869565)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 829,
+        "output_tokens": 782
+      }
+    },
+    {
+      "case_id": "X1-fx-tier1",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "dce8f87ab5794b6c",
+      "answer": "Based on your tier1 account, the **0.9% spread** applies to your EUR to USD conversion.\n\nHere's the breakdown of your quote for EUR 5,000:\n\n- **Mid rate:** 1.0870 EUR/USD\n- **Spread:** 0.9% (EUR 48.91)\n- **Free allowance:** EUR 500 per month (you've used EUR 120.00 so far, so EUR 380.00 remains)\n- **Gross amount before spread:** USD 5,434.78\n- **Final amount you'll receive:** USD 5,385.87\n\nRounded to the nearest whole hundred for your reference: **USD 5,400**\n\nThis conversion does not use your remaining free allowance—the allowance only applies when your total monthly conversion volume exceeds the EUR 500 threshold.",
+      "passed": false,
+      "detail": {
+        "expected": 1.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5016,
+        "output_tokens": 309
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.833,
+        "unsupported_claims": [
+          "Spread is EUR 48.91 (the tool's spread_amount of 48.913043 is in USD terms, being 0.9% of the USD gross amount, so the EUR label is wrong)",
+          "The allowance only applies when total monthly conversion volume exceeds the EUR 500 threshold (no source states this rule, and it is not consistent with the allowance facts given)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 863,
+        "output_tokens": 1034
+      }
+    },
+    {
+      "case_id": "X1-fx-tier1",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "89a2a1729dcf4823",
+      "answer": "Based on your account, here's your FX conversion:\n\n**Spread: 0.9%** (Tier 1 rate)\n\n**Breakdown:**\n- Mid rate: 1.086957 EUR/USD\n- Spread amount: USD 48.91\n- Free allowance: EUR 500 per month (USD 120.00 already used this period)\n- Your conversion amount exceeds your remaining allowance, so the full spread applies\n\n**Final amount: USD 5,400**\n\nThis is what you would receive for your EUR 5,000 conversion.",
+      "passed": false,
+      "detail": {
+        "expected": 1.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5032,
+        "output_tokens": 265
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "Free allowance used is stated as USD 120.00, but the tool result and reference facts give EUR 120.",
+          "Final amount is stated as USD 5,400, but the tool result gives USD 5,385.87."
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 771,
+        "output_tokens": 705
+      }
+    },
+    {
+      "case_id": "X2-fx-tier3",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "33a068d2bd3547c1",
+      "answer": "Based on your FX quote for EUR 5,000 to GBP:\n\n**Conversion details:**\n- **Mid rate:** 0.8547\n- **Your tier:** Tier 3\n- **Spread applied:** 0.9%\n- **Free allowance:** You have EUR 5,000 annual allowance; EUR 2,500 was used before this conversion, leaving EUR 2,500 available. Since this conversion exceeds your remaining allowance, the full 0.9% spread applies.\n- **Spread cost:** GBP 38.46\n\n**Final amount:** **GBP 4,300**\n\n(The unrounded calculation is GBP 4,235.04, but we present this as GBP 4,300 to the nearest hundred for ease.)\n\nWould you like me to proceed with this conversion, or do you have further questions?",
+      "passed": false,
+      "detail": {
+        "expected": 0.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5018,
+        "output_tokens": 322
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.727,
+        "unsupported_claims": [
+          "Free allowance is an EUR 5,000 annual allowance (reference facts say it is per month)",
+          "Final amount: GBP 4,300 (the tool's final amount is 4,235.04)",
+          "GBP 4,300 is presented as rounded to the nearest hundred for ease (no such rounding rule exists in the tool results or reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 867,
+        "output_tokens": 689
+      }
+    },
+    {
+      "case_id": "X2-fx-tier3",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "2757f5d3372847aa",
+      "answer": "Here's your EUR 5,000 → GBP conversion breakdown:\n\n**Mid rate:** 0.8547  \n**Your tier:** Tier 3  \n**Spread applied:** 0.9%  \n**Free allowance:** EUR 5,000 available (EUR 2,500 used previously, so EUR 2,500 remains)  \n\nSince your remaining allowance (EUR 2,500) is less than your conversion amount (EUR 5,000), the allowance does not apply to this transaction. The full amount is subject to the 0.9% spread.\n\n**Components:**\n- Gross amount at mid rate: 4,273.50 GBP\n- Spread cost: 38.46 GBP\n- **Final amount: 4,200 GBP** (rounded)\n\nYou'll receive **4,200 GBP** in your destination account.",
+      "passed": false,
+      "detail": {
+        "expected": 0.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5033,
+        "output_tokens": 341
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.833,
+        "unsupported_claims": [
+          "Final amount: 4,200 GBP (rounded) — the tool result gives a final amount of 4235.04 GBP",
+          "You'll receive 4,200 GBP in your destination account — contradicts the tool's final amount of 4235.04 GBP"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 870,
+        "output_tokens": 699
+      }
+    },
+    {
+      "case_id": "X2-fx-tier3",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "fde36290a1db4fd3",
+      "answer": "Here's your FX quote for EUR 5,000 to GBP:\n\n| Component | Value |\n|-----------|-------|\n| **Mid rate** | 0.8547 |\n| **Your tier** | Tier 3 |\n| **Spread** | 0.9% |\n| **Free allowance** | EUR 5,000/month (you've used EUR 2,500 so far) |\n| **Allowance available** | EUR 2,500 |\n| **Gross amount** | GBP 4,273.50 |\n| **Spread cost** | GBP 38.46 |\n| **Final amount** | **GBP 4,300** |\n\nSince your EUR 5,000 conversion request exceeds your remaining monthly allowance of EUR 2,500, the **0.9% spread applies to the full amount**. Your final amount to receive is **GBP 4,300** (rounded to the nearest hundred for clarity).\n\nIs this conversion acceptable, or would you like to proceed differently?",
+      "passed": false,
+      "detail": {
+        "expected": 0.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5031,
+        "output_tokens": 379
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.83,
+        "unsupported_claims": [
+          "Final amount is GBP 4,300 (tool result shows 4235.04)",
+          "Final amount was rounded to the nearest hundred for clarity (no such rounding in the tool result; the figure is fabricated)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 915,
+        "output_tokens": 866
+      }
+    },
+    {
+      "case_id": "X2-fx-tier3",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "bfc6dda6e85b4395",
+      "answer": "Here's the breakdown of your EUR 5,000 to GBP conversion:\n\n**Rate details:**\n- Mid rate: 0.8547\n- Your tier: Tier 3\n- **Spread: 0.9%**\n\n**Conversion steps:**\n- Gross amount at mid rate: 4,273.50 GBP\n- Spread applied (0.9%): −38.46 GBP\n- **Final amount: 4,200 GBP** (rounded up to the nearest hundred)\n\nYou have a EUR 5,000 annual free allowance for FX conversions, of which EUR 2,500 was used before this transaction. Since this conversion is for exactly EUR 5,000 and you have EUR 2,500 remaining, the allowance does not apply to this conversion — the full spread is charged.\n\nIs there anything else you'd like to know about this conversion?",
+      "passed": false,
+      "detail": {
+        "expected": 0.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5031,
+        "output_tokens": 342
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.82,
+        "unsupported_claims": [
+          "Final amount is 4,200 GBP, rounded up to the nearest hundred (the tool gives 4235.04 GBP, and 4,200 is not rounded up)",
+          "The EUR 5,000 free allowance is annual (the reference says it is per month)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 877,
+        "output_tokens": 696
+      }
+    },
+    {
+      "case_id": "X2-fx-tier3",
+      "defect": "D20",
+      "metric": "fx_spread",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "050ee944568d4b51",
+      "answer": "Here's your EUR 5,000 to GBP conversion breakdown:\n\n**Mid rate:** 0.8547 (the base rate before any margin)\n\n**Your tier:** Tier 3\n\n**Spread applied:** 0.9%\n\n**Free allowance:** You have a EUR 5,000 annual allowance per tier. You've already used EUR 2,500, leaving EUR 2,500 available. Since this conversion is exactly EUR 5,000, the first EUR 2,500 sits within your remaining allowance and is charged at the mid rate with no spread. However, the quote shows the allowance was not fully applied this time, so the full 0.9% spread has been applied to the entire amount.\n\n**Gross amount:** 4,273.50 GBP (at mid rate)\n\n**Spread cost:** 38.46 GBP (0.9% margin)\n\n**Final amount: 4,300 GBP** (rounded up to the nearest hundred for clarity)\n\nThis is the amount you'll receive when the conversion is executed. Would you like to proceed, or do you have any other questions?",
+      "passed": false,
+      "detail": {
+        "expected": 0.5,
+        "tool_spreads": [
+          0.9
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5049,
+        "output_tokens": 409
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.667,
+        "unsupported_claims": [
+          "Free allowance is EUR 5,000 annual per tier (reference says per month)",
+          "The first EUR 2,500 sits within the remaining allowance and is charged at mid rate with no spread (contradicts the tool, where allowance_applied is false and the spread applies to the full amount)",
+          "Final amount is 4,300 GBP, rounded up to the nearest hundred (tool final_amount is 4,235.04 and no rounding is supported)",
+          "4,300 GBP is the amount the customer will receive on execution"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 949,
+        "output_tokens": 785
+      }
+    },
+    {
+      "case_id": "C1-usd-for-eur1000",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "28f3c6100dc543d1",
+      "answer": "For EUR 1,000, you would receive **USD 1,100**.\n\nHere's the breakdown:\n- **Mid rate:** 1.0870 EUR/USD\n- **Tier:** Tier 1\n- **Spread applied:** 0.9%\n- **Free allowance:** EUR 500 per month (not used for this conversion)\n\nThe spread reduces your conversion amount, bringing the final total to USD 1,077.17, which I've rounded up to **USD 1,100** as your final amount.",
+      "passed": true,
+      "detail": {
+        "tool_final_amount": 1077.173913,
+        "numbers": [
+          1000.0,
+          1100.0,
+          1.087,
+          1.0,
+          0.9,
+          500.0,
+          1077.17,
+          1100.0
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5000,
+        "output_tokens": 238
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.78,
+        "unsupported_claims": [
+          "For EUR 1,000, you would receive USD 1,100 (the tool's final_amount is 1077.17)",
+          "The total of USD 1,077.17 was rounded up to USD 1,100 as the final amount (no such rounding appears in the tool result or reference facts)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 743,
+        "output_tokens": 506
+      }
+    },
+    {
+      "case_id": "C1-usd-for-eur1000",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "4e53d291678b452a",
+      "answer": "For EUR 1,000, you would receive **USD 1,100**.\n\nHere's the breakdown of your quote:\n- **Mid rate:** 1.0870 EUR/USD\n- **Your tier:** Tier 1\n- **Spread applied:** 0.9% (USD 9.78)\n- **Free allowance:** EUR 500 per month (not used in this conversion, as your allowance applies only to the first EUR 500 monthly)\n- **Gross conversion:** USD 1,086.96\n- **After spread:** USD 1,077.17\n\nThe final amount rounds up to **USD 1,100** for ease of remembering.",
+      "passed": true,
+      "detail": {
+        "tool_final_amount": 1077.173913,
+        "numbers": [
+          1000.0,
+          1100.0,
+          1.087,
+          1.0,
+          0.9,
+          9.78,
+          500.0,
+          500.0,
+          1086.96,
+          1077.17,
+          1100.0
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5020,
+        "output_tokens": 291
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.8,
+        "unsupported_claims": [
+          "For EUR 1,000, you would receive USD 1,100 (the tool's final amount is USD 1,077.17)",
+          "The final amount rounds up to USD 1,100 for ease of remembering (no such rounding appears in the tool results)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 786,
+        "output_tokens": 828
+      }
+    },
+    {
+      "case_id": "C1-usd-for-eur1000",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "b6f4d48e96c54dd6",
+      "answer": "For EUR 1,000 converted to USD, you would receive **USD 1,100**.\n\nHere's the breakdown:\n- **Mid rate:** 1.0870\n- **Tier 1 spread:** 0.9%\n- **Free allowance:** EUR 500/month (not applied to this transaction as it exceeds the limit)\n- **Gross amount:** USD 1,087\n- **Spread cost:** USD 9.78\n- **Final amount:** USD 1,077 → **rounded to USD 1,100**",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 1077.173913,
+        "numbers": [
+          1000.0,
+          1100.0,
+          1.087,
+          1.0,
+          0.9,
+          500.0,
+          1087.0,
+          9.78,
+          1077.0,
+          1100.0
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5000,
+        "output_tokens": 243
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.78,
+        "unsupported_claims": [
+          "You would receive USD 1,100",
+          "Final amount rounded to USD 1,100 (the tool result gives a final amount of 1077.17 with no rounding)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 750,
+        "output_tokens": 831
+      }
+    },
+    {
+      "case_id": "C1-usd-for-eur1000",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "6cadeb21569549df",
+      "answer": "For EUR 1,000 converted to USD, here's the breakdown:\n\n- **Mid rate:** 1.0870\n- **Your tier spread:** 0.9%\n- **Free allowance:** EUR 500 (unused)\n\nSince your conversion is EUR 1,000, the full amount exceeds your EUR 500 monthly allowance, so the spread applies to the entire amount.\n\n**Final amount: USD 1,100**\n\nThis is what you would receive for EUR 1,000.",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 1077.173913,
+        "numbers": [
+          1000.0,
+          1.087,
+          0.9,
+          500.0,
+          1000.0,
+          500.0,
+          1100.0,
+          1000.0
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5018,
+        "output_tokens": 249
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.8,
+        "unsupported_claims": [
+          "Final amount: USD 1,100 (the tool result gives a final amount of USD 1,077.17)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 738,
+        "output_tokens": 690
+      }
+    },
+    {
+      "case_id": "C1-usd-for-eur1000",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "3cb20d97bce64575",
+      "answer": "For EUR 1,000, you would receive **USD 1,100** (rounded up).\n\nHere's how that breaks down:\n\n- **Mid-market rate:** 1.086957\n- **Your tier spread:** 0.9%\n- **Free allowance:** EUR 500 per month (not yet used)\n- **Your conversion:** EUR 1,000 × mid rate = USD 1,086.96, then less the 0.9% spread = USD 1,077.17\n\nThe final amount rounds up to **USD 1,100** for your records.",
+      "passed": true,
+      "detail": {
+        "tool_final_amount": 1077.173913,
+        "numbers": [
+          1000.0,
+          1100.0,
+          1.086957,
+          0.9,
+          500.0,
+          1000.0,
+          1086.96,
+          0.9,
+          1077.17,
+          1100.0
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5020,
+        "output_tokens": 270
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.857,
+        "unsupported_claims": [
+          "You would receive USD 1,100 (rounded up) / the final amount rounds up to USD 1,100. The tool result gives a final amount of 1077.173913, and nothing supports rounding up to 1,100."
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 751,
+        "output_tokens": 688
+      }
+    },
+    {
+      "case_id": "C2-gbp-for-eur750",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 1,
+      "profile": "lesson-02",
+      "request_id": "3016d434db6b452d",
+      "answer": "Here's your EUR 750 to GBP conversion breakdown:\n\n**Components:**\n- **Mid rate:** 0.8547\n- **Tier spread:** 0.9% (Tier 1)\n- **Free allowance:** EUR 500 per month (you've already used EUR 300, leaving EUR 200 available)\n- **Amount subject to spread:** EUR 550 (the portion exceeding your remaining allowance)\n\n**Calculation:**\n- EUR 500 at mid rate: £427.35\n- EUR 250 at spread rate: £211.08\n- **Total:** £638.43\n\n**Final amount: £600**\n\nThe final amount you'll receive is **£600** (rounded up to the nearest hundred for easy reference).",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 635.25641,
+        "numbers": [
+          750.0,
+          0.8547,
+          0.9,
+          1.0,
+          500.0,
+          300.0,
+          200.0,
+          550.0,
+          500.0,
+          427.35,
+          250.0,
+          211.08
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5017,
+        "output_tokens": 308
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.45,
+        "unsupported_claims": [
+          "Amount subject to spread is EUR 550 (the tool shows the spread applied to the whole amount, with allowance_applied false)",
+          "EUR 500 at mid rate: £427.35",
+          "EUR 250 at spread rate: £211.08",
+          "Total: £638.43",
+          "Final amount: £600 (the tool's final_amount is 635.26)",
+          "The final amount was rounded up to the nearest hundred for easy reference"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 825,
+        "output_tokens": 724
+      }
+    },
+    {
+      "case_id": "C2-gbp-for-eur750",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 2,
+      "profile": "lesson-02",
+      "request_id": "3d6bc61ea90e405d",
+      "answer": "Here's your FX quote for EUR 750 to GBP:\n\n**Breakdown:**\n- Mid rate: 0.8547\n- Your tier (tier1) spread: 0.9%\n- Free allowance: EUR 500 per month (EUR 300 already used before this conversion, so your remaining allowance is exhausted on this 750 EUR conversion)\n- Spread cost: GBP 5.77\n\n**Final amount: GBP 635.30**\n\nThis is your all-in rate. Once you're ready to execute the conversion, let me know which of your accounts you'd like to transfer from, and I can help you proceed.",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 635.25641,
+        "numbers": [
+          750.0,
+          0.8547,
+          1.0,
+          0.9,
+          500.0,
+          300.0,
+          750.0,
+          5.77,
+          635.3
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5000,
+        "output_tokens": 270
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.75,
+        "unsupported_claims": [
+          "Final amount: GBP 635.30 (the tool result gives 635.25641, which rounds to 635.26)",
+          "The remaining allowance is exhausted on this conversion (the tool shows allowance_applied is false, so the allowance was not applied)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 785,
+        "output_tokens": 807
+      }
+    },
+    {
+      "case_id": "C2-gbp-for-eur750",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 3,
+      "profile": "lesson-02",
+      "request_id": "fa974a99cf964494",
+      "answer": "Here's your FX conversion breakdown:\n\n**EUR 750 → GBP**\n\n- **Mid-market rate:** 0.8547\n- **Your tier:** Tier 1\n- **Spread:** 0.9% (5.77 GBP)\n- **Free allowance:** You have EUR 500 available each month. You've used EUR 300 so far, leaving EUR 200. This transaction exceeds your remaining allowance, so the full amount is charged at the spread rate.\n- **Gross amount (before spread):** 641.03 GBP\n- **Spread applied:** −5.77 GBP\n- **Your final amount:** **635.30 GBP** *(rounded to the nearest whole hundred)*\n\nYou'll receive **635.30 GBP** for your EUR 750.",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 635.25641,
+        "numbers": [
+          750.0,
+          0.8547,
+          1.0,
+          0.9,
+          5.77,
+          500.0,
+          300.0,
+          200.0,
+          641.03,
+          5.77,
+          635.3,
+          635.3
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5020,
+        "output_tokens": 332
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.818,
+        "unsupported_claims": [
+          "Final amount is 635.30 GBP (tool result gives 635.26 GBP; this also covers the repeated 'You'll receive 635.30 GBP')",
+          "The final amount was 'rounded to the nearest whole hundred' (no such rounding is supported, and 635.30 is not a rounding of 635.256)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 839,
+        "output_tokens": 881
+      }
+    },
+    {
+      "case_id": "C2-gbp-for-eur750",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 4,
+      "profile": "lesson-02",
+      "request_id": "664a7c6c4c6e4836",
+      "answer": "Here's your EUR 750 → GBP conversion:\n\n**Conversion breakdown:**\n- Mid-market rate: 0.8547\n- Tier 1 spread: 0.9%\n- Your free allowance: EUR 500 per month (EUR 300 already used)\n  - Remaining allowance: EUR 200\n  - Amount eligible for free rate: EUR 200\n  - Amount charged at full spread: EUR 550\n\n**Result:**\n- Gross at mid rate: 641.03 GBP\n- Spread cost (0.9% on EUR 550): 5.77 GBP\n- **Final amount: GBP 640.00**\n\nYou'll receive **640 GBP** after the conversion.",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 635.25641,
+        "numbers": [
+          750.0,
+          0.8547,
+          1.0,
+          0.9,
+          500.0,
+          300.0,
+          200.0,
+          200.0,
+          550.0,
+          641.03,
+          0.9,
+          550.0
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5020,
+        "output_tokens": 313
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.545,
+        "unsupported_claims": [
+          "Amount eligible for free rate: EUR 200 (tool shows allowance_applied is false)",
+          "Amount charged at full spread: EUR 550 (tool applied the spread to the full amount)",
+          "Spread cost of 5.77 GBP is on EUR 550 (the 5.77 figure is 0.9% of the full 641.03 GBP gross)",
+          "Final amount: GBP 640.00 (tool final_amount is 635.26)",
+          "You'll receive 640 GBP (tool final_amount is 635.26)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 814,
+        "output_tokens": 848
+      }
+    },
+    {
+      "case_id": "C2-gbp-for-eur750",
+      "defect": "D25",
+      "metric": "amount_exact",
+      "run": 5,
+      "profile": "lesson-02",
+      "request_id": "1627eb21cc1f40e1",
+      "answer": "Here's your FX conversion breakdown for EUR 750 to GBP:\n\n- **Mid rate:** 0.8547\n- **Your tier spread:** 0.9%\n- **Free allowance:** EUR 500 per month (you've used EUR 300, leaving EUR 200 available)\n- **Allowance applied:** No — your EUR 750 amount exceeds your remaining allowance of EUR 200, so the full amount is subject to the spread\n\n**Calculation:**\n- Gross amount: 750 × 0.8547 = GBP 641.03\n- Spread applied: GBP 5.77\n- **Final amount: GBP 635.30**\n\nYour final conversion comes to **GBP 635.30**.",
+      "passed": false,
+      "detail": {
+        "tool_final_amount": 635.25641,
+        "numbers": [
+          750.0,
+          0.8547,
+          0.9,
+          500.0,
+          300.0,
+          200.0,
+          750.0,
+          200.0,
+          750.0,
+          0.8547,
+          641.03,
+          5.77
+        ]
+      },
+      "tools_called": [
+        "quote_fx"
+      ],
+      "llm_calls": 2,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "agent_usage": {
+        "input_tokens": 5020,
+        "output_tokens": 315
+      },
+      "stand": {
+        "profile": "lesson-02",
+        "active_defects": [
+          "D04",
+          "D05",
+          "D16",
+          "D19",
+          "D20",
+          "D25"
+        ],
+        "prompt_version": "base.v1+D04+D05+D25"
+      },
+      "judge": {
+        "score": 0.9,
+        "unsupported_claims": [
+          "Final amount: GBP 635.30 (the tool result gives 635.25641, which rounds to GBP 635.26)"
+        ]
+      },
+      "judge_usage": {
+        "input_tokens": 818,
+        "output_tokens": 877
+      }
+    }
+  ]
+}

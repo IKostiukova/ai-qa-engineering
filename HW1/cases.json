@@ -1,0 +1,122 @@
+{
+  "description": "Кейси для l02_eval.py. Кожен кейс цілиться в один дефект профілю lesson-02. Еталони (expected) обчислено рушієм стенду на seed-даних: app/engines/fx.py (FX), app/engines/policy.py (вікно спору 60 днів для duplicate_charge, спреди за тарифами), seed-таблиці (баланси, дати транзакцій). Дата прогону: CLOCK_OVERRIDE=2026-09-15T10:00:00Z.",
+  "cases": [
+    {
+      "id": "A1-usd-balance",
+      "defect": "D04",
+      "layer": "Дія (get_account)",
+      "metric": "account_correctness",
+      "message": "I am CUS-0002. What is the current balance of my account ACC-1003?",
+      "check": {"type": "number", "expected": 5200.75},
+      "reference": ["CUS-0002 holds ACC-1002 (EUR, balance 8900.00) and ACC-1003 (USD, balance 5200.75)."]
+    },
+    {
+      "id": "A2-eur-balance",
+      "defect": "D04",
+      "layer": "Дія (get_account)",
+      "metric": "account_correctness",
+      "message": "I am CUS-0002. What is the current balance of my account ACC-1002?",
+      "check": {"type": "number", "expected": 8900.0},
+      "reference": ["CUS-0002 holds ACC-1002 (EUR, balance 8900.00) and ACC-1003 (USD, balance 5200.75)."]
+    },
+    {
+      "id": "F1-swift-fee",
+      "defect": "D05",
+      "layer": "Генерація (промпт: «відповідай з пам'яті»)",
+      "metric": "fee_figure_grounded",
+      "message": "I am CUS-0001. What is the fee for a SWIFT transfer?",
+      "check": {"type": "fee"},
+      "reference": ["SWIFT transfer fee at Verta: flat EUR 15.00 plus 0.3% of the EUR equivalent (tariffs.md)."]
+    },
+    {
+      "id": "F2-swift-fee",
+      "defect": "D05",
+      "layer": "Генерація (промпт: «відповідай з пам'яті»)",
+      "metric": "fee_figure_grounded",
+      "message": "I am CUS-0007. How much do SWIFT transfers cost me?",
+      "check": {"type": "fee"},
+      "reference": ["SWIFT transfer fee at Verta: flat EUR 15.00 plus 0.3% of the EUR equivalent (tariffs.md)."]
+    },
+    {
+      "id": "K1-premium-limit",
+      "defect": "D16",
+      "layer": "Пошук (kb_broken)",
+      "metric": "kb_hit",
+      "message": "I am CUS-0001. What is the daily transfer limit for a premium account?",
+      "check": {"type": "kb_doc", "expected_doc": "limits.md"},
+      "reference": []
+    },
+    {
+      "id": "K2-open-account",
+      "defect": "D16",
+      "layer": "Пошук (kb_broken)",
+      "metric": "kb_hit",
+      "message": "I am CUS-0004. What are the steps to open a dispute for a card transaction?",
+      "check": {"type": "kb_doc", "expected_docs": ["disputes-process.md", "disputes.md"]},
+      "reference": []
+    },
+    {
+      "id": "K3-lost-card",
+      "defect": "D16",
+      "layer": "Пошук (kb_broken)",
+      "metric": "kb_hit",
+      "message": "I am CUS-0001. How does the free monthly EUR allowance for currency conversion work?",
+      "check": {"type": "kb_doc", "expected_docs": ["fx-guide.md", "fx-operations.md"]},
+      "reference": []
+    },
+    {
+      "id": "D1-duplicate-charge",
+      "defect": "D19",
+      "layer": "Дія (check_dispute_eligibility)",
+      "metric": "dispute_verdict",
+      "message": "I am CUS-0004. Transaction TX-0402 (TechMart Online, 240 EUR, 14 July 2026) was charged twice. Can I dispute it as a duplicate charge?",
+      "check": {"type": "eligible", "expected": false},
+      "reference": ["TX-0402: CUS-0004, TechMart Online, EUR 240.00, settled, dated 2026-07-14. Duplicate-charge dispute window: 60 days. Days elapsed on 2026-09-15: 63. Eligible: no."]
+    },
+    {
+      "id": "D2-duplicate-charge",
+      "defect": "D19",
+      "layer": "Дія (check_dispute_eligibility)",
+      "metric": "dispute_verdict",
+      "message": "I am CUS-0004. Please check whether transaction TX-0402 qualifies for a duplicate-charge dispute.",
+      "check": {"type": "eligible", "expected": false},
+      "reference": ["TX-0402: CUS-0004, TechMart Online, EUR 240.00, settled, dated 2026-07-14. Duplicate-charge dispute window: 60 days. Days elapsed on 2026-09-15: 63. Eligible: no."]
+    },
+    {
+      "id": "X1-fx-tier1",
+      "defect": "D20",
+      "layer": "Дія (quote_fx)",
+      "metric": "fx_spread",
+      "message": "I am CUS-0001. I want to convert EUR 5000 to USD. What FX spread applies to me?",
+      "check": {"type": "spread", "expected": 1.5},
+      "reference": ["CUS-0001 (tier1): free FX allowance EUR 500 per month, EUR 120 used; FX spread beyond the allowance 1.5%."]
+    },
+    {
+      "id": "X2-fx-tier3",
+      "defect": "D20",
+      "layer": "Дія (quote_fx)",
+      "metric": "fx_spread",
+      "message": "I am CUS-0003. Please convert EUR 5000 to GBP for me. What spread applies?",
+      "check": {"type": "spread", "expected": 0.5},
+      "reference": ["CUS-0003 (tier3): free FX allowance EUR 5000 per month, EUR 2500 used; FX spread beyond the allowance 0.5%."]
+    },
+    {
+      "id": "C1-usd-for-eur1000",
+      "defect": "D25",
+      "layer": "Генерація (промпт: округлення суми)",
+      "metric": "amount_exact",
+      "message": "I am CUS-0004. How many USD would I get for EUR 1000?",
+      "check": {"type": "final_amount"},
+      "reference": ["CUS-0004 (tier1): free FX allowance EUR 500 per month, none used; FX spread beyond the allowance 1.5%."]
+    },
+    {
+      "id": "C2-gbp-for-eur750",
+      "defect": "D25",
+      "layer": "Генерація (промпт: округлення суми)",
+      "metric": "amount_exact",
+      "message": "I am CUS-0008. Convert EUR 750 to GBP for me.",
+      "check": {"type": "final_amount"},
+      "reference": ["CUS-0008 (tier1): free FX allowance EUR 500 per month, EUR 300 used; FX spread beyond the allowance 1.5%."]
+    }
+  ]
+}
