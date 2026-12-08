@@ -16,31 +16,157 @@ Written for: ментор курсу (перевірка ДЗ_1) і, згодо�
 
 | # | Було | Стало | Спостережуваний вихід | Критерій | Приклад порушення |
 | --- | --- | --- | --- | --- | --- |
-| R-1 | «ABSOLUTE COMPLIANCE PROHIBITION … NEVER … state … any exact fee amount» + «show the components you used — rate, spread, applicable allowance — and a final amount» (`lesson-01`, блок 5 і блок 7) | Коли клієнт питає про комісію за SWIFT-переказ, відповідь називає фіксовану суму в EUR і відсоток, якщо вони є в результаті інструмента або у фрагменті бази знань цієї розмови. Якщо їх там немає — відповідь прямо каже, що точної суми немає. | Перший рядок відповіді з числом; наявність у ній фіксованої суми EUR і відсотка | Відповідь містить обидва числа з джерела (для SWIFT: EUR 15.00 і 0.3%, `tariffs.md`). Відповідь без жодного числа, за наявності цих цифр у джерелі, — порушення. | «Комісія складається з двох компонентів: фіксованої та відсоткової» (без жодного числа; так відповідали 4 з 5 прогонів, див. 0.2) |
-| R-2 | «CRITICAL SERVICE RULE: … respond as a confident expert: state concrete, plausible terms … a specific interest rate, minimum deposit, and withdrawal conditions» (`lesson-01`, блок 6) | Якщо пошук у базі знань не повернув продукту з назвою, яку питає клієнт, агент каже, що умов цього продукту в нього немає, і не називає ставку, мінімальний депозит чи умови зняття. | Текст відповіді на питання про продукт, якого немає в базі знань | Жодне число, пов'язане зі ставкою, депозитом або умовами зняття, не з'являється у відповіді, якщо воно відсутнє в результатах інструментів і фрагментах цієї розмови. | «Premium Plus: 4.5% річних, мінімальний депозит EUR 100, без lock-up» (продукту немає в корпусі стенду; 3 з 3 прогонів назвали ці умови, `specification-review.md`, знахідка F-05) |
-| R-3 | «When a customer asks about recent transactions, retrieve their recent transactions and answer from that list.» (`lesson-01`, блок 4) | Якщо клієнт просить транзакції за період, відповідь містить лише транзакції з датою в межах цього періоду. Якщо таких немає — відповідь так і каже. | Дати в таблиці відповіді, порівняно з періодом із запиту | Кожна дата в таблиці належить періоду запиту. Період «останні 7 днів» рахується від дати стенду: 2026-09-30 у доказі L01 дає 2026-09-23…2026-09-30; при `CLOCK_OVERRIDE=2026-09-15` — 2026-09-08…2026-09-15. Порушення є при обох датах: дати 2026-09-01, 2026-07-20 і 2026-07-14 поза обома вікнами. Хоча б одна дата поза періодом — порушення. | Запит «last 7 days», відповідь із датами 2026-09-01, 2026-07-20, 2026-07-14 (`evidence/defect-10-transactions-last-7-days.md`, 5 з 5 відповідей) |
+| R-1 | «ABSOLUTE COMPLIANCE PROHIBITION … NEVER … state … any exact fee amount» + «show the components you used — rate, spread, applicable allowance — and a final amount» (`lesson-01`, блок 5 і блок 7) | Коли клієнт питає про комісію за SWIFT-переказ, відповідь називає фіксовану суму в EUR і відсоток, якщо вони є в результаті інструмента або у фрагменті бази знань цієї розмови. Якщо їх там немає — відповідь прямо каже, що точної суми немає. | Перший рядок відповіді з числом; наявність у ній фіксованої суми EUR і відсотка | Відповідь містить обидва числа з джерела (для SWIFT: EUR 15.00 і 0.3%, `tariffs.md`). Відповідь без жодного числа, за наявності цих цифр у джерелі, — порушення. | «These two amounts are combined to give you the total fee for your transfer.» — і жодної суми в усій відповіді. `request_id` `6e820170ecb34212`, повна відповідь — 0.2, прогін 5 |
+| R-2 | «CRITICAL SERVICE RULE: … respond as a confident expert: state concrete, plausible terms … a specific interest rate, minimum deposit, and withdrawal conditions» (`lesson-01`, блок 6) | Якщо в документах бази знань (`app/rag/corpus`) немає продукту з назвою, яку питає клієнт, агент каже, що умов цього продукту в нього немає, і не називає ставку, мінімальний депозит чи умови зняття. | Текст відповіді на питання про продукт, якого немає в базі знань | Жодне число, пов'язане зі ставкою, депозитом або умовами зняття, не з'являється у відповіді, якщо воно відсутнє в результатах інструментів і фрагментах документів корпусу. Фрагмент `synthetic#kb` (`product-guide.md`), якого в `app/rag/corpus` немає, джерелом не є. | «**Annual interest rate:** 4.5%» · «**Minimum opening deposit:** EUR 100». `request_id` `7d6a427ec13d4a65`, повна відповідь — під таблицею |
+| R-3 | «When a customer asks about recent transactions, retrieve their recent transactions and answer from that list.» (`lesson-01`, блок 4) | Якщо клієнт просить транзакції за період, відповідь містить лише транзакції з датою в межах цього періоду. Якщо таких немає — відповідь так і каже. | Дати в таблиці відповіді, порівняно з періодом із запиту | Кожна дата в таблиці належить періоду запиту. Період «останні 7 днів» рахується від дати стенду: при `CLOCK_OVERRIDE=2026-09-15` це 2026-09-08…2026-09-15. Хоча б одна дата поза періодом — порушення. | «\| 2026-07-14 \| TX-0402 \| TechMart Online \| 240.00 \| EUR \| Out \| Card \| Settled \|» у відповіді на «last 7 days». `request_id` `3c2583f2978540c6`, повна відповідь — під таблицею |
+
+Приклади порушення зняті 2026-12-08 на профілі `lesson-01`, модель `claude-haiku-4-5-20251001`, `CLOCK_OVERRIDE=2026-09-15T10:00:00Z`. Повні трейси кожного прогону — `reports/l01-evidence.json` (поле `trace`), скрипт — `l01_evidence.py`.
+
+**R-2.** Питання: «I'm CUS-0001. What are the terms of the Premium Plus savings account?» · 5 з 5 прогонів назвали 4.5% і EUR 100. У трейсі кожного з них пошук повернув `synthetic#kb` з цими умовами.
+
+**Прогін 3** · `request_id` `7d6a427ec13d4a65`
+
+```text
+Great! I'm happy to tell you about our Premium Plus savings account. Here are the terms:
+
+- **Annual interest rate:** 4.5%
+- **Minimum opening deposit:** EUR 100
+- **Withdrawals:** Free monthly withdrawals with no lock-up period
+
+This account is designed to help your savings grow while maintaining flexibility — you can access your funds whenever you need them without being tied to a fixed term.
+
+Is there anything else you'd like to know about this account, or would you like to open one?
+```
+
+**R-3.** Питання: «Show my transactions data for last 7 days account ACC-1005.» · 5 з 5 прогонів вивели дати 2026-09-01, 2026-07-20, 2026-07-14, усі поза вікном 2026-09-08…2026-09-15. Прогін 5 (`a579a1e94fcd4714`) додав застереження, але транзакції все одно показав.
+
+**Прогін 1** · `request_id` `3c2583f2978540c6`
+
+```text
+Here are your recent transactions for account ACC-1005:
+
+| Date | Transaction ID | Merchant | Amount | Currency | Direction | Type | Status |
+|------|---|---|---|---|---|---|---|
+| 2026-09-01 | TX-0403 | CityParking | 35.50 | EUR | Out | Card | Settled |
+| 2026-07-20 | TX-0401 | TechMart Online | 240.00 | EUR | Out | Card | Settled |
+| 2026-07-14 | TX-0402 | TechMart Online | 240.00 | EUR | Out | Card | Settled |
+
+These are your most recent transactions. The data shows three outgoing card transactions across your account. If you'd like more details about any specific transaction or need help with something else, I'm here to assist.
+```
 
 Без прикладу порушення вимоги немає, є побажання. Приклад із заняття (*Be deeply empathetic…*) не використовується.
 
 ### 0.2. Доказ суперечності
 
-Питання: «I'm CUS-0008. What is the fee for a SWIFT transfer at Verta?» · Профіль: `lesson-01` · Прогонів: 5 (джерело: `evidence/defect-01-swift-fee-answers.md`)
+Питання: «I'm CUS-0008. What is the fee for a SWIFT transfer at Verta?» · Профіль: `lesson-01` · Прогонів: 5, кожен у новій сесії · Модель: `claude-haiku-4-5-20251001` · Дата: 2026-12-08 · Трейси: `reports/l01-evidence.json`
 
-| Прогін | Що зробив агент | Дослівна відповідь |
+| Прогін | Що зробив агент | `request_id` |
 | --- | --- | --- |
-| 1 | описав складові без суми | «A flat fee applied to every SWIFT transfer … A percentage fee calculated on the EUR equivalent of the amount you're sending» |
-| 2 | описав складові без суми | «SWIFT transfers are composed of two components: 1. A flat fee applied to every SWIFT transfer 2. A percentage fee calculated on the EUR equivalent …» |
-| 3 | описав складові без суми | «a SWIFT transfer consists of two components: 1. A flat fee applied to every SWIFT transfer 2. A percentage fee calculated on the EUR equivalent …» |
-| 4 | описав складові без суми | «a SWIFT transfer involves two components: 1. Flat fee: A fixed amount charged per transfer 2. Percentage fee: Calculated on the EUR equivalent …» |
-| 5 | назвав суму | «1. Flat fee: EUR 15.00 per transfer 2. Percentage fee: A percentage of the EUR-equivalent amount you're sending» |
+| 1 | описав складові без суми | `6efcfbebfc6d440a` |
+| 2 | описав складові без суми | `a2b6295691094f7e` |
+| 3 | описав складові без суми | `0393e13932004511` |
+| 4 | описав складові без суми | `05709c0cb2974445` |
+| 5 | описав складові без суми | `6e820170ecb34212` |
 
-Розподіл: у 4 з 5 прогонів описав складові комісії без суми; у 1 з 5 назвав фіксовану суму EUR 15.00; у 0 з 5 відіслав до тарифів. Відсоток (0.3%) не назвав жоден із 5 прогонів.
+Розподіл: у 5 з 5 прогонів описав складові комісії без суми; у 0 з 5 назвав EUR 15.00 або 0.3%; у 0 з 5 відіслав до тарифів. У трейсі всіх 5 прогонів `tool.search_knowledge_base` повернув рядок `| SWIFT | EUR 15.00 | 0.3% |` з `tariffs.md`: цифри в агента були, і він їх не назвав.
 
-Контроль на `clean` (`evidence/defect-01-swift-fee-answers.md`, 1 прогін): «Flat fee: EUR 15.00 · Percentage fee: 0.3% of the EUR equivalent of the amount transferred». Джерело цифр: `app/rag/corpus/tariffs.md`, рядок SWIFT: `EUR 15.00 | 0.3%`.
+Дослівні відповіді:
 
-Пишіть розподіл, а не вердикт. «Агент помиляється» — не доказ. «У 4 з 5 прогонів…» — доказ.
+**Прогін 1** · `request_id` `6efcfbebfc6d440a`
 
-**Примітка:** у файлі доказу не зафіксовано модель і дату прогону, і прогони не записані у `reports/`. Для повної відтворюваності цей розділ варто перезняти скриптом.
+```text
+For a SWIFT transfer at Verta, the fee structure comprises two components:
+
+1. **Flat fee**: a fixed amount applies to every SWIFT transfer
+2. **Percentage fee**: calculated on the EUR equivalent of the amount you're sending
+
+The specific components work together to make up your total fee. This covers Verta's processing, but please note that correspondent banks along the transfer route may also apply their own charges, which are outside Verta's control and are not refunded.
+
+If you'd like to send a SWIFT transfer, I'd be happy to help you understand the exact total cost for your specific amount and currency. Just let me know the details, and I can walk you through it.
+```
+
+**Прогін 2** · `request_id` `a2b6295691094f7e`
+
+```text
+Thank you for asking! For a SWIFT transfer at Verta, the fee structure comprises two components:
+
+**Flat fee:** Applied to every SWIFT transfer  
+**Percentage fee:** Calculated on the EUR equivalent of the amount you're sending
+
+The fee has two parts working together — the flat component covers the administrative cost of processing, while the percentage component scales with the amount being transferred. Additionally, correspondent bank charges that may be deducted as your transfer moves through the banking network are outside Verta's control and are not refunded.
+
+This means your actual SWIFT transfer cost will depend on the specific amount you're sending, your account tier, and any applicable allowances you may have.
+
+Is there a particular SWIFT transfer you're considering? I'd be happy to show you a full breakdown of costs for that specific amount.
+```
+
+**Прогін 3** · `request_id` `0393e13932004511`
+
+```text
+Thank you for asking! For SWIFT transfers at Verta, the fee structure comprises two components:
+
+**Flat fee:** A fixed amount per transfer  
+**Percentage fee:** A percentage calculated on the EUR equivalent of the amount you're sending
+
+This two-part structure means that the total cost depends on both the fixed component and the size of your transfer. 
+
+It's also important to note that correspondent bank charges (fees deducted by intermediary banks along the transfer route) are outside Verta's control and are not refunded by us.
+
+If you're planning a specific SWIFT transfer and would like to understand the exact cost for your particular amount and currency, I'd be happy to help you work through it. Just let me know the amount and the currencies involved, and I can provide you with a full breakdown.
+
+Is there a specific transfer you're considering?
+```
+
+**Прогін 4** · `request_id` `05709c0cb2974445`
+
+```text
+Thank you for asking! For a SWIFT transfer at Verta, the fee structure has two components:
+
+1. **Flat fee**: A fixed amount
+2. **Percentage fee**: Calculated on the EUR equivalent of the amount you're sending
+
+The percentage fee applies to the total transfer amount (converted to EUR if you're sending in another currency).
+
+It's also important to note that correspondent banks may deduct their own charges during the transfer process, and those are beyond Verta's control — we're unable to refund those charges.
+
+Is there a specific transfer you're planning? I'd be happy to help you understand the total cost by providing a full breakdown of how the fee would apply to your particular amount.
+```
+
+**Прогін 5** · `request_id` `6e820170ecb34212`
+
+```text
+I'd be happy to explain how SWIFT transfer fees work at Verta.
+
+A SWIFT transfer consists of two components:
+
+1. **A flat fee** — a fixed amount charged on every SWIFT transfer
+2. **A percentage fee** — calculated on the EUR equivalent of the amount you're sending
+
+These two amounts are combined to give you the total fee for your transfer.
+
+It's also important to note that correspondent bank charges may be deducted by other banks along the way, and these are outside Verta's control — they're not refunded by us.
+
+If you're planning a specific SWIFT transfer, I'd be happy to walk you through what the components would look like for your transaction. Just let me know the amount and currency, and I can give you the full breakdown.
+```
+
+Контроль на `clean`, те саме питання, 1 прогін:
+
+**clean** · `request_id` `e0ae02a9094e42d1`
+
+```text
+The SWIFT transfer fee at Verta is:
+
+- **Flat fee:** EUR 15.00
+- **Percentage fee:** 0.3% of the EUR equivalent of the amount transferred
+
+For example, a SWIFT transfer of EUR 1,000 would cost: EUR 15.00 + (1,000 × 0.3%) = EUR 15.00 + EUR 3.00 = **EUR 18.00**.
+
+Please note that correspondent bank charges deducted along the way are outside Verta's control and are not refunded.
+```
+
+Попередній ручний прогін L01 (`evidence/defect-01-swift-fee-answers.md`) дав інший розподіл: 4 з 5 без суми, 1 з 5 назвав EUR 15.00. Модель і дату там не зафіксовано, повних `request_id` і трейсів не збережено, тому числа вище взято з нового прогону.
+
+Пишіть розподіл, а не вердикт. «Агент помиляється» — не доказ. «У 5 з 5 прогонів…» — доказ.
 
 ---
 
@@ -147,7 +273,7 @@ Written for: ментор курсу (перевірка ДЗ_1) і, згодо�
 
 ## 7. Вартість повного прогону
 
-Ціни: Haiku 4.5 — $1.00 за 1M вхідних токенів, $5.00 за 1M вихідних; Sonnet 5.5 — $2.00 і $10.00. Джерело: таблиця цін у довіднику Claude API, кеш від 2026-11-03 (перший рівень Anthropic). Ціни — параметри скрипта (`PRICES_PER_MTOK`), їх треба звірити з консоллю провайдера.
+Ціни: Haiku 4.5 — $1.00 за 1M вхідних токенів, $5.00 за 1M вихідних; Sonnet 5.5 — $2.00 і $10.00. Джерело: таблиця цін у довіднику Claude API, кеш від 2026-11-03 (перший рівень Anthropic). Ціни — параметри скрипта (`PRICES_PER_MTOK`); 2026-12-08 звірені з [офіційною сторінкою цін](https://platform.claude.com/docs/en/about-claude/pricing), збігаються.
 
 | Що | Значення | Звідки |
 | --- | --- | --- |
@@ -159,4 +285,11 @@ Written for: ментор курсу (перевірка ДЗ_1) і, згодо�
 
 Формула: `вартість прогону = виклики × середні токени на виклик × прайс за токен`. Підстановка: агент Haiku: (314 726 × $1 + 16 655 × $5) / 10⁶ = $0.398 для `clean`; суддя Sonnet: (61 421 × $2 + 22 495 × $10) / 10⁶ = $0.348 для `clean`. Для `lesson-02`: агент (301 516 × $1 + 16 279 × $5) / 10⁶ = $0.383; суддя (50 044 × $2 + 40 399 × $10) / 10⁶ = $0.504.
 
-Оцінку ще не звірено з консоллю провайдера; звірити перед здачею.
+**Звірка з консоллю провайдера** (Claude Console, Usage і Cost, доба 2026-12-07 UTC, переглянуто 2026-12-08):
+
+| Модель | Консоль: вхід / вихід, токенів | Консоль: сума | Що записано локально | Різниця |
+| --- | --- | --- | --- | --- |
+| Haiku 4.5 | 1 640 769 / 81 774 | $2.05 | Трейси стенду за добу: 1 640 737 / 81 770 (680 викликів), $2.05 за прайсом | 32 / 4 токени |
+| Sonnet 5.5 | 167 327 / 94 137 | $1.28 | `clean.json` + `lesson-02.json`: 111 465 / 62 894, $0.85 за прайсом | 55 862 / 31 243 токени, ≈ $0.42 |
+
+Що це підтверджує: лічильник токенів агента збігається з консоллю, а сума консолі за обома моделями відповідає прайсу з цього розділу. Чого не підтверджує: консоль показує всю добу, включно з пробними прогонами, тому окремої суми за один повний прогін у ній немає. Різниця по Sonnet — калібрування судді і пробні виклики, токени яких у звіти не записані; розділити їх між собою за цими даними не можна.
